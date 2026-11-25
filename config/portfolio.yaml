@@ -1,0 +1,37 @@
+# Portefeuille de molécules surveillées.
+# faers_name : nom générique anglais utilisé par openFDA (champ patient.drug.openfda.generic_name)
+# dci_fr     : dénomination commune internationale française, pour la jointure avec la BDPM
+# Sprint 0 : 12 molécules. Objectif final : ~50.
+
+period:
+  start: "2021-01-01"
+  end: "2025-12-31"
+
+molecules:
+  - { faers_name: METFORMIN,      dci_fr: METFORMINE,      classe: antidiabetique }
+  - { faers_name: SEMAGLUTIDE,    dci_fr: SEMAGLUTIDE,     classe: antidiabetique }
+  - { faers_name: ATORVASTATIN,   dci_fr: ATORVASTATINE,   classe: hypolipemiant }
+  - { faers_name: APIXABAN,       dci_fr: APIXABAN,        classe: anticoagulant }
+  - { faers_name: RIVAROXABAN,    dci_fr: RIVAROXABAN,     classe: anticoagulant }
+  - { faers_name: LEVOTHYROXINE,  dci_fr: LEVOTHYROXINE,   classe: hormone_thyroidienne }
+  - { faers_name: AMOXICILLIN,    dci_fr: AMOXICILLINE,    classe: antibiotique }
+  - { faers_name: ACETAMINOPHEN,  dci_fr: PARACETAMOL,     classe: antalgique }
+  - { faers_name: IBUPROFEN,      dci_fr: IBUPROFENE,      classe: ains }
+  - { faers_name: SERTRALINE,     dci_fr: SERTRALINE,      classe: antidepresseur }
+  - { faers_name: MONTELUKAST,    dci_fr: MONTELUKAST,     classe: antiasthmatique }
+  - { faers_name: ISOTRETINOIN,   dci_fr: ISOTRETINOINE,   classe: retinoide }
+
+sources:
+  openfda:
+    base_url: "https://api.fda.gov/drug/event.json"
+    page_size: 1000        # maximum autorisé par appel
+    max_skip: 25000        # au-delà, on redécoupe la fenêtre de dates
+    window_days: 31
+  bdpm:
+    # Page source : https://base-donnees-publique.medicaments.gouv.fr/telechargement
+    # (l'ancienne URL telechargement.php?fichier= renvoie 404 depuis la refonte du site)
+    base_url: "https://base-donnees-publique.medicaments.gouv.fr/download/file/"
+    files:
+      - CIS_bdpm.txt
+      - CIS_COMPO_bdpm.txt
+    encoding: "auto"   # UTF-8 si possible, sinon latin-1 (les fichiers BDPM mélangent les encodages)

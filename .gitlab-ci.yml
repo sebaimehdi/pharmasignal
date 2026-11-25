@@ -1,0 +1,24 @@
+# CI PharmaSignal — sprint 0 : qualité du code et tests unitaires.
+# Les étapes build (images Docker) et deploy seront ajoutées au sprint 5.
+
+stages: [lint, test]
+
+default:
+  image: python:3.11-slim
+  before_script:
+    - pip install -q -e ".[dev]"
+
+lint:
+  stage: lint
+  script:
+    - ruff check src tests
+
+unit-tests:
+  stage: test
+  script:
+    - pytest -q --cov=pharmasignal --cov-report=term --junitxml=report.xml
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
