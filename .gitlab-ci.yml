@@ -1,4 +1,5 @@
-# CI PharmaSignal — sprint 0 : qualité du code et tests unitaires.
+# CI PharmaSignal
+# Sprint 1 : les tests d'intégration tournent contre un vrai PostgreSQL (service GitLab).
 # Les étapes build (images Docker) et deploy seront ajoutées au sprint 5.
 
 stages: [lint, test]
@@ -13,8 +14,16 @@ lint:
   script:
     - ruff check src tests
 
-unit-tests:
+tests:
   stage: test
+  services:
+    - name: postgres:16
+      alias: postgres
+  variables:
+    POSTGRES_USER: pharmasignal
+    POSTGRES_PASSWORD: ci_password
+    POSTGRES_DB: pharmasignal_test
+    TEST_DATABASE_URL: postgresql://pharmasignal:ci_password@postgres:5432/pharmasignal_test
   script:
     - pytest -q --cov=pharmasignal --cov-report=term --junitxml=report.xml
   coverage: '/TOTAL.*\s+(\d+%)$/'

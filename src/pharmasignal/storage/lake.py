@@ -17,6 +17,12 @@ from typing import Protocol
 class Lake(Protocol):
     def put_bytes(self, key: str, data: bytes, content_type: str = ...) -> str: ...
     def exists(self, key: str) -> bool: ...
+    def list_keys(self, prefix: str) -> list[str]: ...
+    def get_bytes(self, key: str) -> bytes: ...
+
+
+def read_jsonl_gz(data: bytes) -> list[dict]:
+    return [json.loads(line) for line in gzip.decompress(data).decode("utf-8").splitlines() if line]
 
 
 def to_jsonl_gz(records: Iterable[dict]) -> bytes:
@@ -40,6 +46,15 @@ class LocalLake:
     def exists(self, key: str) -> bool:
         return (self.root / key).exists()
 
+    def list_keys(self, prefix: str) -> list[str]:
+        base = self.root / prefix
+        if not base.exists():
+            return []
+        return sorted(p.relative_to(self.root).as_posix() for p in base.rglob("*") if p.is_file())
+
+    def get_bytes(self, key: str) -> bytes:
+        return (self.root / key).read_bytes()
+
 
 class MinioLake:
     def __init__(self, endpoint: str, user: str, password: str, bucket: str, secure: bool = False):
@@ -62,3 +77,15 @@ class MinioLake:
             return True
         except S3Error:
             return False
+
+    def list_keys(self, prefix: str) -> list[str]:
+        objs = self.client.list_objects(self.bucket, prefix=prefix, recursive=True)
+        return sorted(o.object_name for o in objs)
+
+    def get_bytes(self, key: str) -> bytes:
+        resp = self.client.get_object(self.bucket, key)
+        try:
+            return resp.read()
+        finally:
+            resp.close()
+            resp.release_conn()

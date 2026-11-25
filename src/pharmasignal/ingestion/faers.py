@@ -45,7 +45,11 @@ class Window:
 
 
 def month_windows(start: date, end: date, window_days: int | None = None) -> list[Window]:
-    """Découpe la période en mois calendaires (1er -> dernier jour du mois)."""
+    """Découpe la période en mois calendaires (1er -> dernier jour du mois).
+
+    `window_days` est conservé pour compatibilité mais ignoré : des fenêtres de 31 jours glissantes
+    décalaient les partitions (ex. 2021-12-08 -> 2022-01-07 rangé dans month=12).
+    """
     windows, cur = [], start
     while cur <= end:
         next_month = date(cur.year + cur.month // 12, cur.month % 12 + 1, 1)

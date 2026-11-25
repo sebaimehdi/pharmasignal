@@ -24,11 +24,21 @@ class FakeClient:
 
 
 def test_month_windows_cover_period_without_overlap():
-    ws = month_windows(date(2024, 1, 1), date(2024, 3, 15), window_days=31)
+    ws = month_windows(date(2024, 1, 1), date(2024, 3, 15))
     assert ws[0].start == date(2024, 1, 1)
     assert ws[-1].end == date(2024, 3, 15)
     for a, b in zip(ws, ws[1:], strict=False):
         assert (b.start - a.end).days == 1
+
+
+def test_month_windows_are_calendar_months():
+    ws = month_windows(date(2021, 11, 1), date(2022, 2, 28))
+    assert [(w.start, w.end) for w in ws] == [
+        (date(2021, 11, 1), date(2021, 11, 30)),
+        (date(2021, 12, 1), date(2021, 12, 31)),
+        (date(2022, 1, 1), date(2022, 1, 31)),
+        (date(2022, 2, 1), date(2022, 2, 28)),
+    ]
 
 
 def test_build_search_uses_exact_name_and_date_range():
@@ -68,13 +78,3 @@ def test_ingest_molecule_writes_and_is_idempotent(tmp_path):
     path = tmp_path / object_key("METFORMIN", Window(date(2024, 1, 1), date(2024, 1, 31)))
     lines = gzip.decompress(path.read_bytes()).decode().splitlines()
     assert [json.loads(line)["safetyreportid"] for line in lines] == ["0", "1", "2"]
-    
-    
-def test_month_windows_are_calendar_months():
-    ws = month_windows(date(2021, 11, 1), date(2022, 2, 28))
-    assert [(w.start, w.end) for w in ws] == [
-        (date(2021, 11, 1), date(2021, 11, 30)),
-        (date(2021, 12, 1), date(2021, 12, 31)),
-        (date(2022, 1, 1), date(2022, 1, 31)),
-        (date(2022, 2, 1), date(2022, 2, 28)),
-    ]

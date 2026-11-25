@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5440}:5432"   # 5440 côté Windows : les ports 5432-5434 sont pris par des PostgreSQL locaux
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./sql/init:/docker-entrypoint-initdb.d:ro
@@ -19,7 +19,11 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       retries: 5
+
   minio:
+    # L'image officielle minio/minio a été retirée de Docker Hub (sept. 2026) :
+    # remplacement par l'image Chainguard, compatible. Lancée en root pour éviter
+    # les erreurs de droits sur le volume ; pas de healthcheck (ni curl ni wget dans l'image).
     image: cgr.dev/chainguard/minio:latest
     container_name: ps-minio
     user: root
@@ -28,10 +32,11 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "9000:9000"   # API S3
+      - "9001:9001"   # console web
     volumes:
       - minio_data:/data
+
   qdrant:
     image: qdrant/qdrant:latest
     container_name: ps-qdrant

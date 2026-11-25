@@ -9,7 +9,15 @@ Projet fil rouge — Titre Data Engineer RNCP 38919.
 - [x] Ingestion openFDA FAERS -> bronze (pagination, bissection au-delà de 25 000, idempotence)
 - [x] Ingestion BDPM -> bronze (brut + JSONL)
 - [x] Tests unitaires (pytest, hors ligne) + CI GitLab (lint + tests)
-- [ ] Sprint 1 : RCP (non structuré), chargement Postgres, Airflow
+
+## Sprint 1A — chargement PostgreSQL
+
+- [x] Migrations SQL rejouables (`sql/migrations/`)
+- [x] Chargement incrémental FAERS -> `bronze.faers_raw` (JSONB, dédoublonnage par version)
+- [x] Chargement du dernier snapshot BDPM -> `bronze.bdpm_specialites`, `bronze.bdpm_compositions`
+- [x] Correspondance FAERS <-> BDPM <-> CIS : vue `silver.molecule_cis` (accents, mot entier, commercialisés)
+- [x] Tests d'intégration sur PostgreSQL réel + service Postgres dans la CI
+- [ ] Sprint 1B : collecte des RCP
 
 ## Prérequis
 
@@ -33,6 +41,20 @@ make ingest-bdpm
 
 Résultat visible dans la console MinIO : http://localhost:9001 (bucket `pharmasignal-lake`).
 
+Chargement dans PostgreSQL :
+
+```bash
+python -m pharmasignal.load.postgres
+```
+
+Tests d'intégration en local (base de test dédiée) :
+
+```bash
+docker exec ps-postgres createdb -U pharmasignal pharmasignal_test
+# PowerShell : $env:TEST_DATABASE_URL="postgresql://pharmasignal:<mdp>@localhost:5432/pharmasignal_test"
+pytest -q
+```
+
 Sans Docker, pour tester : `python -m pharmasignal.ingestion.faers --molecule METFORMIN --local data/lake`
 
 ## Organisation du data lake
@@ -50,6 +72,8 @@ config/portfolio.yaml        molécules surveillées + paramètres des sources
 docker-compose.yml           infrastructure
 sql/init/                    schémas bronze / silver / gold / ops
 src/pharmasignal/ingestion/  collecte (faers.py, bdpm.py)
-src/pharmasignal/storage/    écriture data lake (MinIO ou local)
+src/pharmasignal/storage/    lecture / écriture data lake (MinIO ou local)
+src/pharmasignal/load/       chargement bronze -> PostgreSQL
+sql/migrations/              schéma PostgreSQL versionné
 tests/                       tests unitaires
 ```
