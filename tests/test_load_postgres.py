@@ -37,7 +37,7 @@ FAERS_KEY = "bronze/openfda/generic_name=METFORMIN/year=2021/month=01/20210101_2
 
 
 def test_migrations_are_rerunnable(conn):
-    assert migrate(conn) == ["001_bronze_tables.sql", "002_molecule_mapping.sql"]
+    assert migrate(conn) == ["001_bronze_tables.sql", "002_molecule_mapping.sql", "003_rcp.sql"]
 
 
 def test_load_faers_dedup_keeps_latest_version_and_is_incremental(conn, tmp_path):

@@ -17,7 +17,18 @@ Projet fil rouge — Titre Data Engineer RNCP 38919.
 - [x] Chargement du dernier snapshot BDPM -> `bronze.bdpm_specialites`, `bronze.bdpm_compositions`
 - [x] Correspondance FAERS <-> BDPM <-> CIS : vue `silver.molecule_cis` (accents, mot entier, commercialisés)
 - [x] Tests d'intégration sur PostgreSQL réel + service Postgres dans la CI
-- [ ] Sprint 1B : collecte des RCP
+
+## Sprint 1B — collecte des RCP (donnée non structurée)
+
+- [x] Fiche BDPM `/medicament/{CIS}/extrait` (HTML) -> `bronze/rcp/bdpm/...`
+- [x] Repli PDF EMA « product information » pour les médicaments centralisés -> `bronze/rcp/ema/...`
+- [x] Découpage en rubriques officielles (4.3, 4.4, 4.8…) -> `silver.rcp_sections`
+- [x] Vue de contrôle `ops.rcp_coverage`
+
+```bash
+python -m pharmasignal.ingestion.rcp --molecule METFORMIN   # test sur une molécule
+python -m pharmasignal.ingestion.rcp                         # 5 médicaments par molécule
+```
 
 ## Prérequis
 
