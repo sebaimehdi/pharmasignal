@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="fr" data-fr-theme>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+  <title>Base de Données Publique des Médicaments</title>
+  <meta name="theme-color" content="#000091">  <link rel="apple-touch-icon" href="/build/dsfr/favicon/apple-touch-icon.png">  <link rel="icon" href="/build/dsfr/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="shortcut icon" href="/build/dsfr/favicon/favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="/build/dsfr/favicon/manifest.webmanifest"
+        crossorigin="use-credentials">
+    
+      <link rel="stylesheet" href="/build/dsfr/931.fd9f074b.css"><link rel="stylesheet" href="/build/dsfr/app.7e25ea17.css">
+  
+        <script src="/build/dsfr/runtime.c33b929f.js"></script><script src="/build/dsfr/27.23722826.js"></script><script src="/build/dsfr/306.ae8f0ef3.js"></script><script src="/build/dsfr/910.74b480b6.js"></script><script src="/build/dsfr/931.0eab88af.js"></script><script src="/build/dsfr/app.ebf2a1f2.js"></script>
+  
+  <script src="/build/dsfr/244.95001bc7.js"></script><script src="/build/dsfr/medicament.02957dad.js"></script>
+</head>
+<body id="top" class="fr-mb-12w">
+  <script type="text/javascript" nonce="uzP2jvW75X03hn8JRNNjmg==">
+    var _paq = window._paq = window._paq || [];
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(["trackPageView"]);
+    _paq.push(["enableLinkTracking"]);
+    (function () {
+      var u = "https://stats.integra.fr/";
+      _paq.push(["setTrackerUrl", u + "matomo.php"]);
+      _paq.push(["setSiteId", '79']);
+      _paq.push(['setCookieSameSite', 'Lax']);
+      _paq.push(['setSecureCookie', true]);
+      var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0];
+      g.type = "text/javascript";
+      g.async = true;
+      g.src = u + "matomo.js";
+      s.parentNode.insertBefore(g, s);
+    })();
+  </script>
+<script type="module" nonce="uzP2jvW75X03hn8JRNNjmg==">
+  const e = "system", t = "dark", c = "dark", o = "data-fr-theme", a = "data-fr-scheme", r = `:root[${o}], :root[${a}]`,
+    m = () => {
+      document.documentElement.setAttribute(o, c), document.documentElement.style.colorScheme = "dark"
+    }, n = () => {
+      window.matchMedia("(prefers-color-scheme: dark)").matches && m()
+    };
+  (() => {
+    if (document.documentElement.matches(r)) {
+      const c = (() => {
+        try {
+          return "localStorage" in window && null !== window.localStorage
+        } catch (e) {
+          return !1
+        }
+      })() ? localStorage.getItem("scheme") : "", o = document.documentElement.getAttribute(a);
+      switch (!0) {
+        case c === t:
+          m();
+          break;
+        case c === e:
+          n();
+          break;
+        case o === t:
+          m();
+          break;
+        case o === e:
+          n()
+      }
+    }
+  })();
+
+</script>
+<div class="fr-mb-12w">
+  <div class="fr-mb-6v">
+    <header role="banner" class="fr-header" aria-label="Bannière du site Base de Données Publique des Médicaments" id="section-container-header">
+  <div class="fr-header__body">
+    <div class="fr-container" aria-labelledby="section-container-header">
+      <div class="fr-header__body-row">
+        <div class="fr-header__brand fr-enlarge-link">
+          <div class="fr-header__brand-top">
+            <div class="fr-header__logo" role="img">
+              <p
+                class="fr-logo"
+                aria-describedby="tooltip-logo"
+                aria-label="Logo du MINISTÈRE DU TRAVAIL, DE LA SANTÉ, DES SOLIDARITÉS">
+                MINISTÈRE
+                <br>DU TRAVAIL, DE LA SANTÉ,
+                <br>DES SOLIDARITÉS
+                <br>ET DES FAMILLES
+              </p>
+              <span id="tooltip-logo" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">Logo - Base de Données Publique des Médicaments - ministère</span>
+            </div>
+            <div class="fr-header__navbar">
+              <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="modal-header__menu" id="button-8446"
+                      aria-label="Bouton de menu mode mobile"
+              </button>
+            </div>
+          </div>
+          <div class="fr-header__service">
+            <a href="/" role="link"
+              aria-describedby="tooltip-website-name"
+               aria-label="Accueil - Base de Données Publique des Médicaments"
+            >
+              <p class="fr-header__service-title homepage-header-website-name">
+                Base de Données Publique des Médicaments
+              </p>
+            </a>
+            <span id="tooltip-website-name" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+              Accueil - Base de Données Publique des Médicaments
+            </span>
+          </div>
+        </div>
+        <div class="fr-header__tools">
+          <div class="fr-header__tools-links">
+            <ul class="fr-btns-group">
+              <li>
+                <a class="fr-icon-arrow-left-line fr-btn" href="https://sante.gouv.fr/soins-et-maladies/medicaments"
+                   role="link"
+                   aria-label="Lien de redirection vers le site internet medicaments.gouv.fr"
+                   aria-describedby="tooltip-medicament-gouv-link"
+                >
+                  Visiter medicaments.gouv.fr
+                </a>
+                <span id="tooltip-medicament-gouv-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+                  Lien de redirection vers le site internet medicaments.gouv.fr
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-header__menu" class="fr-header__menu fr-modal" aria-labelledby="button-8446">
+      <div class="fr-container">
+        <button aria-controls="modal-header__menu" class="fr-btn fr-btn--close" aria-label="Fermer le menu mobile">
+          Fermer
+        </button>
+        <div class="fr-header__menu-links fr-hidden"></div>
+        <nav class="fr-nav" id="header-navigation" role="navigation"
+     aria-label="Menu Principal">
+        <ul class="fr-nav__list" role="list">
+          <li class="fr-nav__item" role="listitem">
+            <a class="fr-nav__link"
+               href="/" role="link"
+               id="navigation-menu-principal-accueil"
+               aria-label="Lien de redirection vers la page d'accueil (lien de redirection)"
+                           >
+              Accueil
+            </a>
+          </li>
+          <li class="fr-nav__item" role="listitem">
+            <a class="fr-nav__link" href="/glossaire" role="link"
+               id="navigation-menu-principal-glossaire"
+               aria-label="Lien de redirection vers la page Glossaire (lien de redirection)"
+                          >Glossaire</a>
+          </li>
+          <li class="fr-nav__item" role="listitem">
+            <a class="fr-nav__link" href="/telechargement"
+               id="navigation-menu-principal-telechargement" role="link"
+               aria-label="Lien de redirection vers la page de telechargement (lien de redirection)"
+                          >Téléchargement</a>
+          </li>
+          <li class="fr-nav__item" role="listitem">
+            <a class="fr-nav__link" href="/contact" role="link"
+               id="navigation-menu-principal-contact"
+               aria-label="Lien de redirection vers la page de contact (lien de redirection)"
+                          >Contact</a>
+          </li>
+          <li class="fr-nav__item" role="listitem">
+            <a class="fr-nav__link" href="/aide" id="navigation-menu-principal-aide" role="link"
+               aria-label="Lien de redirection vers la page d'aide (lien de redirection)"
+                          >Aide</a>
+          </li>
+        </ul>
+</nav>
+      </div>
+  </div>
+  <div class="fr-notice fr-notice--info fr-no-print">
+    <div class="fr-container">
+        <div class="fr-notice__body">
+            <p>
+              <span class="fr-icon-info-fill fr-mr-2v" aria-hidden="true"></span>
+              <a target="_blank" rel="noopener external" aria-describedby="tooltip-notice-link" aria-label="Redirection vers la plateforme d'avis utilisateur - Lien de redirection" href="https://tally.so/r/3xpq1J" class="fr-notice__link" style="text-decoration: underline;">Quel est votre avis sur E-notice ?</a>
+              <span class="fr-tooltip fr-placement" id="tooltip-notice-link" role="tooltip" aria-hidden="true">Redirection vers la plateforme d'avis utilisateur - Lien de redirection</span>
+            </p>
+            <button aria-describedby="tooltip-notice-close-btn" aria-label="Masquer le message" id="button-1299" class="fr-btn--close fr-btn">Masquer le message</button>
+            <span class="fr-tooltip fr-placement" id="tooltip-notice-close-btn" role="tooltip" aria-hidden="true">Masquer le message</span>
+        </div>
+    </div>
+</div>
+</header>
+    <main role="main" id="content">
+      <div class="fr-container--fluid">
+        <div class="fr-mb-md-12w fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
+            <div class="fr-container">
+    <div class="fr-editor">
+            <div class="fr-grid-row-gutters">
+        <div class="fr-col-12 fr-col-md-12 fr-col-sm-12 fr-pt-6v fr-pb-3v">
+          <div class="fr-header__tools">
+            <p class="fr-text--sm">
+              Dernière mise à jour le 03/11/2026
+            </p>
+          </div>
+
+          <ol class="fr-breadcrumb__list fr-pb-4v fr-no-print">
+            <li>
+              <a id="link_retour_resultat" href="/">
+                <span class="fr-icon-arrow-left-line fr-icon--sm" aria-hidden="true"></span>Retour aux résultats
+              </a>
+            </li>
+          </ol>
+          <h3
+            role="heading"
+            aria-labelledby="tabs-extrait-medicament"
+            aria-label="Titre du medicamant GLUCOPHAGE 1000 mg, comprimé pelliculé sécable"
+            aria-level="3"
+          >
+            GLUCOPHAGE 1000 mg, comprimé pelliculé sécable
+          </h3>
+
+          
+                      <div class="fr-tabs">
+              <ul class="fr-tabs__list" role="tablist"
+                  aria-label="Visuliser l'extrait du medicament GLUCOPHAGE 1000 mg, comprimé pelliculé sécable - Médicament  - BDPM">
+
+                                  <li role="presentation">
+                    <button id="tab-fiche-info" class="fr-tabs__tab fr-tabs__tab--icon-left"
+                            tabindex="0" role="tab" aria-selected="true" aria-controls="tabpanel-fiche-info-panel">
+                      Fiche info
+                    </button>
+                  </li>
+                
+                
+                                  <li role="presentation">
+                    <button id="tab-rcp" class="fr-tabs__tab  fr-tabs__tab--icon-left"
+                            tabindex="-1" role="tab" aria-selected="false" aria-controls="tabpanel-rcp-panel">
+                      Résumé des caractéristiques du produit
+                    </button>
+                  </li>
+                
+                                  <li role="presentation">
+                    <button id="tab-notice" class="fr-tabs__tab fr-tabs__tab--icon-left"
+                            tabindex="-1" role="tab" aria-selected="false" aria-controls="tabpanel-notice-panel">Notice
+                    </button>
+                  </li>
+                
+                                  <li role="presentation">
+                    <button id="tab-bon-usage" class="fr-tabs__tab  fr-tabs__tab--icon-left" tabindex="-1" role="tab"
+                            aria-selected="false" aria-controls="tabpanel-bon-usage-panel">Bon usage
+                    </button>
+                  </li>
+                              </ul>
+
+                                            <div id="tabpanel-fiche-info-panel" class="fr-tabs__panel fr-tabs__panel--selected" role="tabpanel"
+                     aria-labelledby="tabpanel-fiche-info" tabindex="0">
+                  <div class="fr-header-section-page-info">
+  <section class="fr-mb-3v fr-py-3v" id="top">
+    <div class="fr-grid-row fr-grid-row--gutters">
+
+      <div id="fiche-info-tags" class="fr-grid-row fr-grid-row--gap fr-col-md">
+                          <p id="tag-remboursable" class="fr-tag" aria-controls="fr-modal-tag-remboursable" data-fr-opened="false">
+              <span class="fr-icon-money-euro-circle-fill">
+              </span>&nbsp;remboursable
+          </p>
+                  
+                          <p id="tag-ordonnance" class="fr-tag" aria-controls="fr-modal-tag-ordonnance" data-fr-opened="false">
+              <span class="fr-icon-file-text-fill">
+              </span>&nbsp;sur ordonnance uniquement
+          </p>
+        
+                
+                          <p id="tag-generique" class="fr-tag" aria-controls="fr-modal-tag-generique" data-fr-opened="false">
+              <span class="fr-icon-capsule-fill">
+              </span>&nbsp;générique
+          </p>
+              </div>
+
+      <div class="fr-col-12 fr-col-md aligncenter-md">
+        Date de l'autorisation : 10/01/2001
+      </div>
+
+      <div class="fr-col-12 fr-col-md fr-no-print print-div">
+        <button aria-label="Imprimer fiche info du médicament : GLUCOPHAGE 1000 mg, comprimé pelliculé sécable - Médicament  - BDPM" class="fr-link print-button">
+          <span aria-hidden="true" class="fr-icon-printer-fill"></span>
+          <span class="sr-only" rel="noopener noreferrer">Imprimer</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-mb-3v fr-py-3v">
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-12 fr-col-md">
+        <div>
+          <div class="fr-col">
+            <div class="fr-editor ">
+              
+              
+              
+              <div class="fr-col-12 fr-col-md-12 fr-col-sm-12 fr-py-1v"
+                   data-content="N0444362">
+                
+                
+                
+                                  <div class="fr-grid-row">
+                    <div class="fr-col">
+                      <h5 role="heading" aria-level="5" id="heading-indications-therapeutiques">
+                        <span class="fr-icon-information-line" aria-hidden="true"
+                              aria-describedby="tooltip-link-indications"></span>
+                        <span id="tooltip-link-indications" class="fr-tooltip fr-placement" role="tooltip"
+                              aria-hidden="true">
+                          Indications thérapeutiques
+                        </span>
+                        Indications thérapeutiques
+
+                        <a class="fr-link fr-icon-arrow-up-fill fr-link--icon-left lien-retour-hautdepage"
+                           aria-label="Redirection vers le haut de page" aria-describedby="tooltip-link-page-top-1"
+                           href="#top"></a>
+                        <span id="tooltip-link-page-top-1" class="fr-tooltip fr-placement" role="tooltip"
+                              aria-hidden="true">
+                          Redirection vers le haut de page
+                        </span>
+                      </h5>
+                      <p aria-labelledby="heading-indications-therapeutiques">
+<p class=AmmCorpsTexte><a name="_Toc142279003">Classe pharmacothérapeutique - code ATC : A10BA02</a></p>
+<p class=AmmCorpsTexte>GLUCOPHAGE contient de la metformine. C’est un médicament utilisé pour traiter le diabète. Il appartient à la classe de médicaments appelés les biguanides.</p>
+<p class=AmmCorpsTexte>L’insuline est une hormone produite par le pancréas et permettant à votre corps de récupérer le glucose (sucre) qui est dans le sang. Votre corps utilise le glucose pour produire de l’énergie ou le stocke pour l’utiliser plus tard.</p>
+<p class=AmmCorpsTexte>Lorsque vous avez du diabète, votre pancréas ne produit pas suffisamment d’insuline ou votre corps n’est pas capable d’utiliser correctement l’insuline qu’il produit. Ceci aboutit à un taux de glucose élevé dans votre sang. GLUCOPHAGE aide à faire baisser votre taux de glucose sanguin jusqu’à un niveau aussi normal que possible.</p>
+<p class=AmmCorpsTexte>Si vous êtes un adulte en surpoids, la prise de GLUCOPHAGE à long terme permet également d’aider à limiter les risques de complications associées au diabète. GLUCOPHAGE est associé à une stabilité pondérale ou une modeste perte de poids.</p>
+<p class=AmmCorpsTexte>GLUCOPHAGE est utilisé pour traiter le diabète de type 2 (aussi appelé « diabète non insulino-dépendant ») lorsque le régime alimentaire et l’exercice physique seuls n’ont pas suffi à contrôler le taux de glucose sanguin. Il est particulièrement utilisé chez les patients en surpoids.</p>
+<p class=AmmCorpsTexte>Les patients adultes pourront prendre GLUCOPHAGE seul ou avec d’autres médicaments contre le diabète (des médicaments à avaler ou de l’insuline).</p>
+<p class=AmmCorpsTexte>Les enfants de 10 ans et plus et les adolescents pourront prendre GLUCOPHAGE seul ou avec l’insuline.</p>
+</p>
+                    </div>
+                  </div>
+                
+                                  <div class="fr-grid-row">
+                    <div class="fr-col">
+                      <h5 role="heading" aria-level="5" id="heading-groupe-generique">Groupe(s) générique(s)
+                        <a class="fr-link fr-icon-arrow-up-fill fr-link--icon-left lien-retour-hautdepage"
+                           aria-label="Redirection vers le haut de page" aria-describedby="tooltip-link-page-top-2"
+                           href="#top"></a>
+                      </h5>
+                      <span id="tooltip-link-page-top-2" class="fr-tooltip fr-placement" role="tooltip"
+                            aria-hidden="true">
+                        Redirection vers le haut de page
+                      </span>
+                      <p aria-labelledby="heading-groupe-generique">Ce médicament appartient au(x) groupe(s) générique(s) suivants : <br/><ul role="list"><li role='listitem'><a href='/medicament/affiche/groupe-generique/61052830/33' aria-describedby='tooltip-medicament-generique-0'>METFORMINE (CHLORHYDRATE DE) 1000 mg - GLUCOPHAGE 1000 mg, comprimé pelliculé sécable.</a><span id='tooltip-medicament-generique-0' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Ouvrir la page de détail sur ce groupe générique</span></li></ul></p>
+                    </div>
+                  </div>
+                
+                                  <div class="fr-grid-row">
+                    <div class="fr-col">
+                      <h5 role="heading" aria-level="5" id="heading-composition-substances-active"> Composition en
+                        substances actives
+                        <a class="fr-link fr-icon-arrow-up-fill fr-link--icon-left lien-retour-hautdepage"
+                           aria-label="Redirection vers le haut de page" aria-describedby="tooltip-link-page-top-3"
+                           href="#top"></a>
+                      </h5>
+                      <span id="tooltip-link-page-top-3" class="fr-tooltip fr-placement" role="tooltip"
+                            aria-hidden="true">
+                        Redirection vers le haut de page
+                      </span>
+                      <p aria-labelledby="heading-composition-substances-active" aria-label="Composition en substances actives" id="list-composition-substances-active"><ul class="ul-no-style" role="list" style="list-style-type: none;"><li><span class="fr-icon-layout-grid-fill" aria-hidden="true"></span>
+ Comprimé ( Composition pour un comprimé )<ul role="list"><li role="listitem" style="list-style-type: none;">metformine base<span class="fr-icon-arrow-right-fill" aria-hidden="true"></span><span class="italique">780 mg</span><ul role="list" style="list-style-type: none;"><li class="sousFormeDe" role="listitem"><i class="fa fa-plus-square" aria-hidden="true"></i> sous forme de : chlorhydrate de metformine<span class="fr-icon-arrow-right-fill" aria-hidden="true"></span><span class="italique">1000 mg </span></li></ul></li></ul></ul></li></ul>
+                    </div>
+                  </div>
+                
+                                  <div class='fr-grid-row'><div class='fr-col'><h5 id='heading-presentation' role='heading' aria-level='5'>Présentations <a class='fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage' aria-label='Redirection vers le haut de page' aria-describedby='tooltip-heading-presentation-page-top' href='#top'></a></h5><span id='tooltip-heading-presentation-page-top' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span><p> > plaquette(s) PVC-Aluminium de 30 comprimé(s)  </p><p>Code CIP : 356 017-1 ou 34009 356 017 1 1<br/>Déclaration de commercialisation : 03/09/2001<br/>Cette présentation est <a href='/glossaire#agrement-aux-collectivites'>agréée aux collectivités</a></p><div>En pharmacie de ville : <br/><ul><li> Prix hors honoraire de dispensation : 2,64 &euro;</li><li><a href='/glossaire#honoraire-de-dispensation' aria-describedby='tooltip-info-cnam-0-0'>Honoraire de dispensation</a> : 1,02 &euro;</li><li class='presentation-honoraire-brown-color'>Prix honoraire compris : 3,66 &euro;</li><li class='presentation-honoraire-brown-color'>Taux de remboursement :65%</li></ul></span></div><span id='tooltip-info-cnam-0-0' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Aller au glossaire</span><br/><p> > plaquette(s) PVC-Aluminium de 90 comprimé(s)  </p><p>Code CIP : 356 023-1 ou 34009 356 023 1 2<br/>Déclaration de commercialisation : 05/09/2006<br/>Cette présentation est <a href='/glossaire#agrement-aux-collectivites'>agréée aux collectivités</a></p><div>En pharmacie de ville : <br/><ul><li> Prix hors honoraire de dispensation : 7,32 &euro;</li><li><a href='/glossaire#honoraire-de-dispensation' aria-describedby='tooltip-info-cnam-1-0'>Honoraire de dispensation</a> : 1,02 &euro;</li><li class='presentation-honoraire-brown-color'>Prix honoraire compris : 8,34 &euro;</li><li class='presentation-honoraire-brown-color'>Taux de remboursement :65%</li></ul></span></div><span id='tooltip-info-cnam-1-0' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Aller au glossaire</span></div></div>
+                
+                                  <br /><div class='fr-grid-row'><div class='fr-col'><h5 id='heading-document-bon-usage-medicament' >Documents de bon usage du médicament <a class='fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage' aria-label='Redirection vers le haut de page' aria-describedby='tooltip-heading-document-bon-usage-medicament' href='#top'></a></h5><span id='tooltip-heading-document-bon-usage-medicament' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span><ul><li><a class='lien_bon_usage' href='https://www.has-sante.fr/jcms/c_1022476' target='_blank'>Stratégie médicamenteuse du contrôle glycémique du diabète de type 2</a><p>Auteur : Haute autorité de santé<br />Type : Recommandation de bonne pratique<br />Date de mise à jour :Janvier  2013<br /></p></li></ul></div></div>
+                
+                                  <div><div class='fr-col'><h5 id='heading-document-bon-usage-medicament'>Service médical rendu (<a href='/glossaire#SMR' aria-label='Cliquez ici pour accéder au glossaire sur le SMR' aria-describedby='tooltip-smr'>SMR</a>) <a class='fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage' aria-label='Redirection vers le haut de page' aria-describedby='tooltip-smr-page-top' href='#top'></a></h5><span id='tooltip-smr' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Cliquez ici pour accéder au glossaire sur le SMR</span><span id='tooltip-smr-page-top' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span><div'><div class='fr-col'><div class='fr-grid-row'><div class='fr-col'><p>Les libellés affichés ci-dessous ne sont que des résumés ou extraits issus des avis rendus par la Commission de la Transparence. Seul l'avis complet de la Commission de la Transparence fait référence. </p></div></div><div class='fr-grid-row'><div class='fr-col'><p>Cet avis est consultable à partir du lien `Avis du jj/mm/aaaa` ou encore sur demande auprès de la HAS (<a href='/aide#comment-acceder-a-avis-de-la-commission-de-la-transparence' aria-describedby='tooltip-smr-aide-2'>plus d'informations dans l'aide</a>). Les avis et synthèses d'avis contiennent un paragraphe sur la place du médicament dans la stratégie thérapeutique.</p><span id='tooltip-smr-aide-2' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection à la page d'aide</span></div></div><div class="fr-table--lg fr-table" id="table-lg-component"><table summary="Liste des avis d'SMR rendus par la commission de la transparence" id="table-lg"><thead><tr><th class='enteteTableauHas' width='20%'>Valeur du SMR</th><th class='enteteTableauHas' width='20%'>Avis</th><th class='enteteTableauHas' width='30%'>Motif de l'évaluation</th><th class='enteteTableauHas'>Résumé de l'avis</th></tr></thead><tbody><tr><td>Important</td><td><a class='lien_smr' aria-describedby="tooltip-detail-smr-avis" target='_blank' href='https://www.has-sante.fr/jcms/c_2038104'>Avis du 15/04/2015</a><span id='tooltip-detail-smr-avis' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Lien vers l'avis complet de la commission de la transparence du 15/04/2015 - nouvelle fenêtre vers le site de la HAS</span></td><td class='text-align-center'>Renouvellement d'inscription (CT)</td><td class='text-align-center'>Le service médical rendu par GLUCOPHAGE reste important dans les indications de l’AMM.</td></tr></tbody></table></div></div></div>
+                
+                                  <div><div class='fr-col'><h5 id='heading-document-asmr' >Amélioration du service médical rendu (<a href='/glossaire#asmr' aria-label='Cliquez ici pour accéder au glossaire sur l\'ASMR' aria-describedby='tooltip-asmr'>ASMR</a>) <a class='fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage' aria-label='Redirection vers le haut de page' aria-describedby='tooltip-asmr-page-top-2' href='#top'></a><span id='tooltip-asmr' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Cliquez ici pour accéder au glossaire sur l'ASMR</span><span id='tooltip-asmr-page-top-2' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span></h5><div class='fr-editor'><div class='fr-grid-row'><div class='fr-col'><p class='fr-paragraphe-padging'>Les libellés affichés ci-dessous ne sont que des résumés ou extraits issus des avis rendus par la Commission de la Transparence. Seul l'avis complet de la Commission de la Transparence fait référence.</p></div></div><div class='fr-grid-row'><div class='fr-col'><p class='fr-paragraphe-padging'>Cet avis est consultable à partir du lien `Avis du jj/mm/aaaa` ou encore sur demande auprés de la HAS (<a href='/aide#comment-acceder-a-avis-de-la-commission-de-la-transparence' aria-describedby='tooltip-asmr-aide-3'>plus d'informations dans l'aide</a>). Les avis et synthéses d'avis contiennent un paragraphe sur la place du médicament dans la stratégie thérapeutique.</p><span id='tooltip-asmr-aide-3' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers la page aide</span></div></div><div class="fr-table--lg fr-table" id="table-lg-component"><table summary="Liste des avis d'ASMR rendus par la commission de la transparence" id="table-lg"><thead><tr><th class='enteteTableauHas' width='20%'>Valeur de l'ASMR</th><th class='enteteTableauHas' width='20%'>Avis</th><th class='enteteTableauHas' width='30%'>Motif de l'évaluation</th><th class='enteteTableauHas'>Résumé de l'avis</th></tr></thead><tbody><tr><td class="text-align-center">III (Modéré)</td><td class="text-align-center"><a class='lien_asmr' aria-describedby="tooltip-detail-asmr-has" target='_blank' href='https://www.has-sante.fr/jcms/c_400975'>Avis du 15/03/2006</a><span id='tooltip-detail-asmr-has' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Lien vers l'avis complet de la commission de la transparence du 15/03/2006 - nouvelle fenêtre vers le site de la HAS</span></td><td class="text-align-center">Extension d'indication</td><td class="text-align-center">En dépit de la faiblesse méthodologique de l’étude présentée par le laboratoire et compte tenu du besoin thérapeutique non couvert dans la tranche d’âge concernée, GLUCOPHAGE apporte une Amélioration du Service Médical Rendu modérée (ASMR de niveau III) par rapport à la stratégie de prise en charge habituelle du diabète de type 2 chez l’enfant de plus de 10 ans et l’adolescent.</td></tr></tbody></table></div></div></div></div>
+                
+                                  <div class='fr-grid-row'><div class='fr-col'><h5 id='heading-document-other-information'>Autres informations <a class='fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage' aria-label='Redirection vers le haut de page' aria-describedby='tooltip-autres-infos-top' href='#top'></a><span id='tooltip-autres-infos-top' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span></h5><div class="fr-grid-row"><div class="fr-col"><div id="autreInfo" style = "display:block"><ul class="autresInfosListe"><li>Titulaire de l'autorisation : MERCK SANTE</li><li>Conditions de prescription et de délivrance : <ul class="cpdListe"><li><a href='/glossaire#liste-I-et-II' aria-describedby='tooltip-autre-infos-glossaire-1' aria-label='Redirection vers Glossaire'>liste I</a><span id='tooltip-autre-infos-glossaire-1' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Aller au glossaire</span></li></ul></li><li>Statut de l'autorisation : Valide</li><li>Type de procédure : &nbsp;Procédure de reconnaissance mutuelle</li><li>Code CIS : &nbsp;6 105 283 0</li></ul></div></div></div><div class="fr-grid-row"><div class="fr-col"> </div></div></div></div>
+                              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+                </div>
+              
+              
+                              <div id="tabpanel-rcp-panel" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tabpanel-rcp"
+                     tabindex="0">
+                  <div class="fr-container">
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-4">
+      <nav class="fr-sidemenu  fr-sidemenu--sticky-full-height" aria-labelledby="fr-sidemenu-title">
+        <div class="fr-sidemenu__inner">
+          <button
+            role="button"
+            class="fr-sidemenu__btn"
+            aria-controls="fr-sidemenu-wrapper"
+            aria-expanded="false"
+            aria-label="Menu principal : RCP"
+          >
+             Sommaire du résumé des caractéristiques du produit
+          </button>
+          <div class="fr-collapse" id="fr-sidemenu-wrapper">
+            <ul class="fr-sidemenu__list">
+                                                                                <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#1._DENOMINATION_DU_MEDICAMENT"
+                       aria-label="1. DENOMINATION DU MEDICAMENT (Lien de redirection)">
+                      1. DENOMINATION DU MEDICAMENT
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#2._COMPOSITION_QUALITATIVE_ET_QUANTITATIVE"
+                       aria-label="2. COMPOSITION QUALITATIVE ET QUANTITATIVE (Lien de redirection)">
+                      2. COMPOSITION QUALITATIVE ET QUANTITATIVE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#3._FORME_PHARMACEUTIQUE"
+                       aria-label="3. FORME PHARMACEUTIQUE (Lien de redirection)">
+                      3. FORME PHARMACEUTIQUE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#4._DONNEES_CLINIQUES"
+                       aria-label="4. DONNEES CLINIQUES (Lien de redirection)">
+                      4. DONNEES CLINIQUES
+                    </a>
+                                          <ul class="fr-sidemenu__list">
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.1._Indications_thérapeutiques"
+                               aria-label="4.1. Indications thérapeutiques (Lien de redirection)">
+                              4.1. Indications thérapeutiques
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.2._Posologie_et_mode_d_administration"
+                               aria-label="4.2. Posologie et mode d&#039;administration (Lien de redirection)">
+                              4.2. Posologie et mode d&#039;administration
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.3._Contre-indications"
+                               aria-label="4.3. Contre-indications (Lien de redirection)">
+                              4.3. Contre-indications
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.4._Mises_en_garde_spéciales_et_précautions_d_emploi"
+                               aria-label="4.4. Mises en garde spéciales et précautions d&#039;emploi (Lien de redirection)">
+                              4.4. Mises en garde spéciales et précautions d&#039;emploi
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.5._Interactions_avec_d_autres_médicaments_et_autres_formes_d_interactions"
+                               aria-label="4.5. Interactions avec d&#039;autres médicaments et autres formes d&#039;interactions (Lien de redirection)">
+                              4.5. Interactions avec d&#039;autres médicaments et autres formes d&#039;interactions
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.6._Fertilité,_grossesse_et_allaitement"
+                               aria-label="4.6. Fertilité, grossesse et allaitement (Lien de redirection)">
+                              4.6. Fertilité, grossesse et allaitement
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.7._Effets_sur_l_aptitude_à_conduire_des_véhicules_et_à_utiliser_des_machines"
+                               aria-label="4.7. Effets sur l&#039;aptitude à conduire des véhicules et à utiliser des machines (Lien de redirection)">
+                              4.7. Effets sur l&#039;aptitude à conduire des véhicules et à utiliser des machines
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.8._Effets_indésirables"
+                               aria-label="4.8. Effets indésirables (Lien de redirection)">
+                              4.8. Effets indésirables
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#4.9._Surdosage"
+                               aria-label="4.9. Surdosage (Lien de redirection)">
+                              4.9. Surdosage
+                            </a>
+                          </li>
+                                              </ul>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#5._PROPRIETES_PHARMACOLOGIQUES"
+                       aria-label="5. PROPRIETES PHARMACOLOGIQUES (Lien de redirection)">
+                      5. PROPRIETES PHARMACOLOGIQUES
+                    </a>
+                                          <ul class="fr-sidemenu__list">
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#5.1._Propriétés_pharmacodynamiques"
+                               aria-label="5.1. Propriétés pharmacodynamiques (Lien de redirection)">
+                              5.1. Propriétés pharmacodynamiques
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#5.2._Propriétés_pharmacocinétiques"
+                               aria-label="5.2. Propriétés pharmacocinétiques (Lien de redirection)">
+                              5.2. Propriétés pharmacocinétiques
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#5.3._Données_de_sécurité_préclinique"
+                               aria-label="5.3. Données de sécurité préclinique (Lien de redirection)">
+                              5.3. Données de sécurité préclinique
+                            </a>
+                          </li>
+                                              </ul>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#6._DONNEES_PHARMACEUTIQUES"
+                       aria-label="6. DONNEES PHARMACEUTIQUES (Lien de redirection)">
+                      6. DONNEES PHARMACEUTIQUES
+                    </a>
+                                          <ul class="fr-sidemenu__list">
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.1._Liste_des_excipients"
+                               aria-label="6.1. Liste des excipients (Lien de redirection)">
+                              6.1. Liste des excipients
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.2._Incompatibilités"
+                               aria-label="6.2. Incompatibilités (Lien de redirection)">
+                              6.2. Incompatibilités
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.3._Durée_de_conservation"
+                               aria-label="6.3. Durée de conservation (Lien de redirection)">
+                              6.3. Durée de conservation
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.4._Précautions_particulières_de_conservation"
+                               aria-label="6.4. Précautions particulières de conservation (Lien de redirection)">
+                              6.4. Précautions particulières de conservation
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.5._Nature_et_contenu_de_l_emballage_extérieur_"
+                               aria-label="6.5. Nature et contenu de l&#039;emballage extérieur  (Lien de redirection)">
+                              6.5. Nature et contenu de l&#039;emballage extérieur 
+                            </a>
+                          </li>
+                                                                            <li class="fr-sidemenu__item">
+                            <a class="fr-sidemenu__link" href="#6.6._Précautions_particulières_d_élimination_et_de_manipulation"
+                               aria-label="6.6. Précautions particulières d’élimination et de manipulation (Lien de redirection)">
+                              6.6. Précautions particulières d’élimination et de manipulation
+                            </a>
+                          </li>
+                                              </ul>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#7._TITULAIRE_DE_L’AUTORISATION_DE_MISE_SUR_LE_MARCHE"
+                       aria-label="7. TITULAIRE DE L’AUTORISATION DE MISE SUR LE MARCHE (Lien de redirection)">
+                      7. TITULAIRE DE L’AUTORISATION DE MISE SUR LE MARCHE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#8._NUMERO(S)_D’AUTORISATION_DE_MISE_SUR_LE_MARCHE"
+                       aria-label="8. NUMERO(S) D’AUTORISATION DE MISE SUR LE MARCHE (Lien de redirection)">
+                      8. NUMERO(S) D’AUTORISATION DE MISE SUR LE MARCHE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#9._DATE_DE_PREMIERE_AUTORISATION/DE_RENOUVELLEMENT_DE_L’AUTORISATION"
+                       aria-label="9. DATE DE PREMIERE AUTORISATION/DE RENOUVELLEMENT DE L’AUTORISATION (Lien de redirection)">
+                      9. DATE DE PREMIERE AUTORISATION/DE RENOUVELLEMENT DE L’AUTORISATION
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#10._DATE_DE_MISE_A_JOUR_DU_TEXTE"
+                       aria-label="10. DATE DE MISE A JOUR DU TEXTE (Lien de redirection)">
+                      10. DATE DE MISE A JOUR DU TEXTE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#11._DOSIMETRIE"
+                       aria-label="11. DOSIMETRIE (Lien de redirection)">
+                      11. DOSIMETRIE
+                    </a>
+                                      </li>
+                                                    <li class="fr-sidemenu__item">
+                    <a class="fr-sidemenu__link" href="#12._INSTRUCTIONS_POUR_LA_PREPARATION_DES_RADIOPHARMACEUTIQUES"
+                       aria-label="12. INSTRUCTIONS POUR LA PREPARATION DES RADIOPHARMACEUTIQUES (Lien de redirection)">
+                      12. INSTRUCTIONS POUR LA PREPARATION DES RADIOPHARMACEUTIQUES
+                    </a>
+                                      </li>
+                                                          </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+          <div id="contenu" class="fr-col-12 fr-col-md-8 fr-py-12v">
+        <div class="fr-grid-row--right fr-no-print print-div">
+          <button aria-label="Imprimer fiche info du médicament : GLUCOPHAGE 1000 mg, comprimé pelliculé sécable - Médicament  - BDPM" class="fr-link print-button">
+            <span aria-hidden="true" class="fr-icon-printer-fill"></span>
+            <span class="sr-only" rel="noopener noreferrer">Imprimer</span>
+          </button>
+        </div>
+                <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//FR" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<!-- template_9 -->
+<HTML>
+  <HEAD>
+    
+    <META name="organization" content="ANSM : Agence Nationale de Sécurité du Médicament et des Produit de santé">
+    <META name="description" content="Résumé des Caractéristiques du Produit">
+    <META name="keywords" content="GLUCOPHAGE 1000 mg, comprimé pelliculé sécable, Médicament, Spécialité pharmaceutique, RCP, Résumé des Caractéristiques du Produit, Dénomination, Forme pharmaceutique, Indications, Contre-indications, Effets secondaires">
+    <TITLE>Résumé des Caractéristiques du Produit</TITLE>
+    
+  </HEAD>
+  <BODY>
+
+<p class="DateNotif">ANSM - Mis à jour le : 10/02/2026</p>
+<p class="AmmAnnexeTitre1"><a name="RcpDenomination"><span id='1._DENOMINATION_DU_MEDICAMENT'>1. DENOMINATION DU MEDICAMENT</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpDenomination" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpDenomination' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexteGras><a name="_Toc142279033">GLUCOPHAGE 1000 mg, comprimé pelliculé sécable</a></p>
+<p class="AmmAnnexeTitre1"><a name="RcpCompoQualiQuanti"><span id='2._COMPOSITION_QUALITATIVE_ET_QUANTITATIVE'>2. COMPOSITION QUALITATIVE ET QUANTITATIVE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpCompoQualiQuanti" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpCompoQualiQuanti' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmComposition>Chlorhydrate de metformine................................................................................................ 1000 mg</p>
+<p class=AmmComposition>Correspondant à metformine base......................................................................................... 780 mg</p>
+<p class=AmmCorpsTexte align=center style='text-align:center'>Pour un comprimé pelliculé sécable.</p>
+<p class=AmmCorpsTexte>Pour la liste complète des excipients, voir rubrique 6.1.</p>
+<p class="AmmAnnexeTitre1"><a name="RcpFormePharm"><span id='3._FORME_PHARMACEUTIQUE'>3. FORME PHARMACEUTIQUE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpFormePharm" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpFormePharm' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexte><a name="_Toc142278915">Comprimé pelliculé sécable.</a></p>
+<p class=AmmCorpsTexte>Comprimé pelliculé blanc, ovale, biconvexe, avec une barre de cassure sur les deux faces, l’une étant gravée « 1000 ». Le comprimé peut être divisé en deux demi-doses égales.</p>
+<p class="AmmAnnexeTitre1"><a name="RcpDonneesCliniques"><span id='4._DONNEES_CLINIQUES'>4. DONNEES CLINIQUES</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpDonneesCliniques" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpDonneesCliniques' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class="AmmAnnexeTitre2"><a name="RcpIndicTherap"><span id='4.1._Indications_thérapeutiques'>4.1. Indications thérapeutiques</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278917">Traitement du diabète de type 2, en particulier en cas de surcharge pondérale, lorsque le régime alimentaire et l’exercice physique ne sont pas suffisants pour rétablir l’équilibre glycémique.</a></p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Chez l’adulte, GLUCOPHAGE peut être utilisé en monothérapie ou en association avec d’autres antidiabétiques oraux ou avec l’insuline.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Chez l’enfant de plus de 10 ans et l’adolescent, GLUCOPHAGE peut être utilisé en monothérapie ou en association avec l’insuline.</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>Une réduction des complications liées au diabète a été observée chez des patients adultes diabétiques de type 2 en surcharge pondérale traités par la metformine en première intention, après échec du régime alimentaire (voir rubrique 5.1).</p>
+<p class="AmmAnnexeTitre2"><a name="RcpPosoAdmin"><span id='4.2._Posologie_et_mode_d_administration'>4.2. Posologie et mode d'administration</span></a></p>
+<p class=AmmAnnexeTitre3><a name="_Toc142278918">Posologie</a></p>
+<p class=AmmAnnexeTitre3>Adultes dont la fonction rénale est normale (DFG &#8805; 90 mL/min)</p>
+<p class=AmmAnnexeTitre4>En monothérapie ou en association avec d’autres antidiabétiques oraux</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>La posologie initiale habituelle est de 500 mg ou 850 mg de chlorhydrate de metformine, 2 ou 3 fois par jour, administré au cours ou à la fin des repas.</p>
+<p class=AmmListePuces1 style='margin-left:17.85pt;text-align:justify; text-indent:0cm'>Au bout de 10 à 15 jours, la posologie sera adaptée en fonction de la glycémie. Une augmentation progressive de la posologie peut permettre d’améliorer la tolérance gastro-intestinale.</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-align:justify;text-indent:0cm'>Chez les patients prenant une dose élevée de chlorhydrate de metformine (2 à 3 g par jour), il est possible de remplacer deux comprimés de GLUCOPHAGE 500 mg par 1 comprimé de GLUCOPHAGE 1000 mg. La dose maximale recommandée de chlorhydrate de metformine est de 3 g par jour, en 3 prises distinctes.</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-align:justify'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Si une substitution à un autre antidiabétique oral est envisagée, il convient d’arrêter le traitement précédent, et de le substituer par la metformine à la posologie indiquée ci-dessus.</p>
+<p class=AmmAnnexeTitre4>En association avec l’insuline</p>
+<p class=AmmCorpsTexte>La metformine et l’insuline peuvent être associées afin d’obtenir un meilleur contrôle glycémique.</p>
+<p class=AmmCorpsTexte>La posologie initiale habituelle de chlorhydrate de metformine est de 500 mg ou 850 mg, 2 ou 3 fois par jour, et la dose d’insuline sera adaptée en fonction de la glycémie.</p>
+<p class=AmmAnnexeTitre3>Sujet âgé</p>
+<p class=AmmCorpsTexte>Compte tenu de la diminution éventuelle de la fonction rénale chez le sujet âgé, la posologie de metformine doit être adaptée à la fonction rénale, et un contrôle régulier de celle-ci est nécessaire (voir rubrique 4.4).</p>
+<p class=AmmAnnexeTitre3>Insuffisance rénale</p>
+<p class=AmmCorpsTexte>Le DFG doit être évalué avant toute initiation de traitement par un médicament contenant de la metformine et au moins une fois par an par la suite. Chez les patients dont l’insuffisance rénale risque de progresser et chez les patients âgés, la fonction rénale doit être évaluée plus fréquemment, par exemple tous les 3 à 6 mois.</p>
+<div class='fr-table--lg fr-table'><table>
+<tr style='height:32.55pt'>
+<td width=83 valign=top style='width:62.1pt;border:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'><span style='font-size:10.0pt; font-family:"Arial",sans-serif'>DFG mL/min</span></p>
+</td>
+<td width=236 valign=top style='width:177.2pt;border:solid windowtext 1.0pt;
+border-left:none;padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'><span style='font-size:10.0pt; font-family:"Arial",sans-serif'>Dose journalière totale maximale (à répartir en 2 à 3 prises quotidiennes) </span></p>
+</td>
+<td width=293 valign=top style='width:219.7pt;border:solid windowtext 1.0pt;
+border-left:none;padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'><span style='font-size:10.0pt; font-family:"Arial",sans-serif'>Autres éléments à prendre en compte</span></p>
+</td>
+</tr>
+<tr style='height:33.3pt'>
+<td width=83 valign=top style='width:62.1pt;border:solid windowtext 1.0pt;
+border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:33.3pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>60-89</span></p>
+</td>
+<td width=236 valign=top style='width:177.2pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:33.3pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>3000 mg</span></p>
+</td>
+<td width=293 valign=top style='width:219.7pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:33.3pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>Une diminution de la dose peut être envisagée selon la détérioration de la fonction rénale. </span></p>
+</td>
+</tr>
+<tr style='height:32.55pt'>
+<td width=83 valign=top style='width:62.1pt;border:solid windowtext 1.0pt;
+border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>45-59</span></p>
+</td>
+<td width=236 valign=top style='width:177.2pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>2000 mg</span></p>
+</td>
+<td width=293 rowspan=2 valign=top style='width:219.7pt;border-top:none;
+border-left:none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:32.55pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>Les facteurs susceptibles d'augmenter le risque d'une acidose lactique (voir rubrique 4.4) doivent être passés en revue avant d'envisager l'instauration de la metformine. La dose d’initiation ne peut dépasser la moitié de la dose maximale.</span></p>
+</td>
+</tr>
+<tr style='height:2.35pt'>
+<td width=83 valign=top style='width:62.1pt;border:solid windowtext 1.0pt;
+border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:2.35pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>30-44</span></p>
+</td>
+<td width=236 valign=top style='width:177.2pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:2.35pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>1000 mg</span></p>
+</td>
+</tr>
+<tr style='height:2.35pt'>
+<td width=83 valign=top style='width:62.1pt;border:solid windowtext 1.0pt;
+border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:2.35pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>< 30 </span></p>
+</td>
+<td width=236 valign=top style='width:177.2pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:2.35pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>-</span></p>
+</td>
+<td width=293 valign=top style='width:219.7pt;border-top:none;border-left:
+none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+padding:0cm 5.4pt 0cm 5.4pt;height:2.35pt'>
+<p class=AmmCorpsTexte><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>La metformine est contre-indiquée.</span></p>
+</td>
+</tr>
+</table></div>
+<p class=AmmAnnexeTitre3>Population pédiatrique</p>
+<p class=AmmAnnexeTitre4>En monothérapie ou en association avec l’insuline</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>GLUCOPHAGE peut être utilisé chez l’enfant de plus de 10 ans et l’adolescent.</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>La posologie initiale habituelle est de 500 mg ou 850 mg de chlorhydrate de metformine 1 fois par jour, administrée au cours ou à la fin des repas.</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>Après 10 à 15 jours, la posologie doit être ajustée en fonction de la glycémie. Une augmentation progressive de la posologie peut permettre d’améliorer la tolérance gastro-intestinale. La dose maximale recommandée de chlorhydrate de metformine est de 2 g par jour, en 2 ou 3 prises.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpContreindications"><span id='4.3._Contre-indications'>4.3. Contre-indications</span></a></p>
+<p class=AmmListePuces1 style='text-align:justify'><a name="_Toc142278919"><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Hypersensibilité à la metformine ou à l’un des excipients mentionnés à la rubrique 6.1.</a></p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Tout type d'acidose métabolique aiguë (telle que l’acidose lactique, l’acidocétose diabétique). </p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Précoma diabétique.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Insuffisance rénale sévère (DFG < 30 mL/min).</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Affections aiguës susceptibles d’altérer la fonction rénale telles que : déshydratation, infection grave, choc.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Maladie (en particulier maladie aiguë ou maladie chronique aggravée) pouvant entraîner une hypoxie tissulaire, telle que : insuffisance cardiaque en décompensation, insuffisance respiratoire, infarctus du myocarde récent, choc.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Insuffisance hépatocellulaire, intoxication alcoolique aiguë, alcoolisme.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpMisesEnGarde"><span id='4.4._Mises_en_garde_spéciales_et_précautions_d_emploi'>4.4. Mises en garde spéciales et précautions d'emploi</span></a></p>
+<p class=AmmAnnexeTitre3>Acidose lactique</p>
+<p class=AmmCorpsTexte>L'acidose lactique, une complication métabolique très rare mais grave, survient le plus souvent lors d’une dégradation aiguë de la fonction rénale, d’une maladie cardio-respiratoire ou d’une septicémie. Une accumulation de metformine se produit en cas de dégradation aiguë de la fonction rénale et augmente le risque d’acidose lactique. </p>
+<p class=AmmCorpsTexte>En cas de déshydratation (diarrhée, vomissements sévères, fièvre ou diminution de l’apport en liquides), la metformine doit être temporairement arrêtée et il est recommandé de contacter un professionnel de la santé. </p>
+<p class=AmmCorpsTexte>Les médicaments pouvant fortement altérer la fonction rénale (tels que les antihypertenseurs, les diurétiques et les AINS) doivent être instaurés avec prudence chez les patients traités par metformine. D'autres facteurs de risque de survenue d’une acidose lactique sont une consommation excessive d'alcool, une insuffisance hépatique, un diabète mal contrôlé, une cétose, un jeûne prolongé et toutes affections associées à une hypoxie, ainsi que l’utilisation concomitante de médicaments pouvant provoquer une acidose lactique (voir rubriques 4.3 et 4.5). </p>
+<p class=AmmCorpsTexte>Les patients et/ou leurs soignants doivent être informés du risque d'acidose lactique. L'acidose lactique est caractérisée par une dyspnée acidosique, des douleurs abdominales, des crampes musculaires, une asthénie et une hypothermie suivie d'un coma. En cas de symptômes évocateurs, le patient doit arrêter la prise de metformine et immédiatement consulter un médecin. Le diagnostic biologique repose sur une diminution du pH sanguin (< 7,35), une augmentation du taux de lactates plasmatiques (>5 mmol/L) ainsi qu’une augmentation du trou anionique et du rapport lactate/pyruvate.</p>
+<p class=AmmAnnexeTitre3>Patients présentant une maladie mitochondriale connue ou suspectée :</p>
+<p class=AmmCorpsTexte>Chez les patients présentant une maladie mitochondriale connue telle que le syndrome d’encéphalomyopathie mitochondriale, acidose lactique et pseudo-épisodes vasculaires cérébraux (MELAS) et le diabète avec surdité de transmission maternelle (MIDD), la metformine n’est pas recommandée en raison du risque d’exacerbation de l’acidose lactique et de complications neurologiques pouvant conduire à une aggravation de la maladie.</p>
+<p class=AmmCorpsTexte>En cas de signes et symptômes évocateurs du syndrome MELAS ou du MIDD après la prise de metformine, le traitement par la metformine doit être interrompu immédiatement et un bilan diagnostique doit être réalisé rapidement.</p>
+<p class=AmmAnnexeTitre3>Fonction rénale</p>
+<p class=AmmCorpsTexte><span style='color:#212121'>Le DFG doit être évalué avant le début du traitement et régulièrement par la suite (voir rubrique 4.2). La metformine est contre-indiquée chez les patients avec un DFG </span>< 30 mL/min<span style='color:#212121'> et doit être temporairement interrompue dans des situations pouvant altérer la fonction rénale (voir rubrique 4.3).</span></p>
+<p class=AmmAnnexeTitre3>Fonction cardiaque</p>
+<p class=AmmCorpsTexte>Les patients souffrant d’insuffisance cardiaque ont un plus grand risque d’hypoxie et d’insuffisance rénale. Chez les patients avec une insuffisance cardiaque chronique stable, la metformine peut être utilisée si un contrôle régulier de la fonction cardiaque et rénale est réalisé.</p>
+<p class=AmmCorpsTexte>La metformine est contre-indiquée chez les patients souffrant d’insuffisance cardiaque aiguë et instable (voir rubrique 4.3).</p>
+<p class=AmmAnnexeTitre3>Administration de produits de contraste iodés</p>
+<p class=AmmCorpsTexte>L’administration intravasculaire de produits de contraste iodés peut provoquer une néphropathie induite par le produit de contraste qui entrainera une accumulation de metformine et une augmentation du risque d’acidose lactique. La metformine doit être arrêtée avant ou au moment de l’examen d'imagerie et ne doit être reprise qu’après un délai minimum de 48 heures, à condition que la fonction rénale ait été réévaluée et jugée stable, voir rubriques 4.2 et 4.5.</p>
+<p class=AmmAnnexeTitre3>Intervention chirurgicale</p>
+<p class=AmmCorpsTexte>La metformine doit être interrompue au moment de l’intervention chirurgicale sous anesthésie générale, rachidienne ou péridurale. Le traitement ne peut être repris que 48 heures au moins après l’intervention ou la reprise de l'alimentation orale, et à condition que la fonction rénale ait été réévaluée et jugée stable.</p>
+<p class=AmmAnnexeTitre3>Population pédiatrique</p>
+<p class=AmmCorpsTexte>Le diagnostic d’un diabète de type 2 doit être confirmé avant d’initier le traitement par la metformine.</p>
+<p class=AmmCorpsTexte>Aucun effet de la metformine sur la croissance et la puberté n’a été détecté au cours des études cliniques contrôlées d’une durée d’un an, mais aucune donnée à long terme sur ces points spécifiques n’est disponible. De ce fait, chez les enfants traités, et particulièrement chez les enfants pré-pubères, une surveillance attentive des effets de la metformine sur ces paramètres est recommandée.</p>
+<p class=AmmCorpsTexteGras>Enfants âgés de 10 à 12 ans</p>
+<p class=AmmCorpsTexte>Seulement 15 sujets âgés de 10 à 12 ans ont été inclus dans les études cliniques contrôlées menées chez l’enfant et l’adolescent. Bien que l’efficacité et la tolérance de la metformine chez ces enfants ne différaient pas de l’efficacité et de la tolérance chez les enfants plus âgés et chez les adolescents, une attention particulière est recommandée lors de la prescription chez un enfant de 10 à 12 ans.</p>
+<p class=AmmAnnexeTitre3>Autres précautions</p>
+<p class=AmmCorpsTexte>Tous les patients doivent poursuivre leur régime alimentaire, avec une répartition régulière de l’apport glucidique au cours de la journée. Les patients en surcharge pondérale doivent poursuivre le régime alimentaire hypocalorique.</p>
+<p class=AmmCorpsTexte>Les analyses biologiques recommandées pour la surveillance du diabète doivent être effectuées régulièrement.</p>
+<p class=AmmCorpsTexte>La metformine peut réduire les taux sériques de vitamine B12. Le risque de faibles taux de vitamine B12 augmente avec la dose, la durée du traitement et/ou chez les patients présentant des facteurs de risque pouvant causer une carence en vitamine B12. En cas de suspicion de carence en vitamine B12 (par exemple, en cas d’anémie ou de neuropathie), les taux sériques de vitamine B12 doivent être contrôlés. Une surveillance régulière peut être nécessaire chez les patients à risque de carence en vitamine B12. Le traitement par metformine doit être poursuivi tant qu’il est toléré et qu’il n’y a pas de contre-indication, et un traitement correctif approprié doit être prescrit pour traiter la carence en vitamine B12 conformément aux recommandations cliniques en vigueur.</p>
+<p class=AmmCorpsTexte>La metformine administrée seule ne provoque pas d’hypoglycémie, mais des précautions doivent être observées lorsqu’elle est utilisée en association avec l’insuline ou avec d’autres antidiabétiques oraux (comme les sulfamides hypoglycémiants ou les méglitinides).</p>
+<p class="AmmAnnexeTitre2"><a name="RcpInteractionsMed"><span id='4.5._Interactions_avec_d_autres_médicaments_et_autres_formes_d_interactions'>4.5. Interactions avec d'autres médicaments et autres formes d'interactions</span></a></p>
+<p class=AmmAnnexeTitre3><a name="_Toc142278922">Associations déconseillées</a></p>
+<p class=AmmCorpsTexteGras style='margin-left:21.3pt;text-indent:-21.3pt'>+ Alcool</p>
+<p class=AmmCorpsTexte>Une intoxication alcoolique aiguë est associée à un risque accru d’acidose lactique, particulièrement en cas de jeûne, de malnutrition ou d'insuffisance hépatique.</p>
+<p class=AmmCorpsTexteGras>+ Produits de contraste iodés</p>
+<p class=AmmCorpsTexte>La metformine doit être arrêtée avant, ou au moment de l’examen d'imagerie et ne doit être reprise qu’après un délai minimum de 48 heures, à condition que la fonction rénale ait été réévaluée et jugée stable, voir rubriques 4.2 et 4.4.</p>
+<p class=AmmAnnexeTitre3><a name="_Toc142278923">Associations </a>faisant l'objet de précautions d’emploi</p>
+<p class=AmmCorpsTexte>Certains médicaments peuvent altérer la fonction rénale, augmentant ainsi le risque d'acidose lactique, par exemple les AINS, y compris les inhibiteurs de la cyclo-oxygénase II (COX), les inhibiteurs de l'enzyme de conversion, les antagonistes du récepteur de l'angiotensine II et les diurétiques, en particulier les diurétiques de l'anse. Lors de l’introduction ou de l'utilisation de tels médicaments en association avec la metformine, une surveillance étroite de la fonction rénale est nécessaire.</p>
+<p class=AmmCorpsTexteGras>+ Médicaments avec une activité hyperglycémique intrinsèque (par ex, les glucocorticoïdes (en utilisation locale ou par voie systémique) et les sympathomimétiques)</p>
+<p class=AmmCorpsTexte>Il peut être nécessaire de contrôler plus fréquemment la glycémie, spécialement au début du traitement. Ajustez si nécessaire la dose de metformine au cours du traitement en fonction du médicament concerné et lors de l'arrêt de celui-ci.</p>
+<p class=AmmCorpsTexteGras><a name="_Toc142278928"></a><a name="_Toc142278926"></a><a name="_Toc142278925">+ Les transporteurs de cations organiques (TCO)</a></p>
+<p class=AmmCorpsTexte>La metformine est un substrat des deux transporteurs TCO1 et TCO2.</p>
+<p class=AmmCorpsTexte>La co-administration de metformine avec :</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les inhibiteurs de TCO1 (comme le verapamil) peuvent réduire l'efficacité de la metformine.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les inducteurs de TCO1 (comme la rifampicine) peuvent augmenter l'absorption gastro-intestinale et l'efficacité de la metformine.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les inhibiteurs de TCO2 (tels que la cimétidine, le dolutegravir, la ranolazine, le triméthoprime, le vandetanib, l'isavuconazole) peuvent diminuer l'élimination rénale de la metformine et entraîner ainsi une augmentation de la concentration plasmatique de metformine.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les inhibiteurs de TCO1 et de TCO2 (tels que le crizotinib, l'olaparib) peuvent altérer l'efficacité et l'élimination rénale de la metformine.</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt;page-break-after:avoid'>La prudence est donc recommandée, surtout chez les patients atteints d'insuffisance rénale, lorsque ces médicaments sont co-administrés avec la metformine, car la concentration plasmatique de metformine peut augmenter. Si nécessaire, l'ajustement posologique de la metformine peut être considéré car les inhibiteurs / inducteurs des TCO peuvent altérer l'efficacité de la metformine.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpFertGrossAllait"><span id='4.6._Fertilité,_grossesse_et_allaitement'>4.6. Fertilité, grossesse et allaitement</span></a></p>
+<p class=AmmAnnexeTitre3>Grossesse</p>
+<p class=AmmCorpsTexte>Une hyperglycémie non contrôlée dans la période périconceptionnelle et pendant la grossesse est associée à un risque accru d’anomalies congénitales, de fausse-couche, d’hypertension artérielle gravidique, de prééclampsie et de mortalité périnatale. Il est important de maintenir la glycémie à un niveau le plus proche possible de la normale tout au long de la grossesse afin de réduire le risque d’effets indésirables liés à l’hyperglycémie pour la mère et son enfant.</p>
+<p class=AmmCorpsTexte>La metformine traverse le placenta avec des taux pouvant atteindre les concentrations maternelles.</p>
+<p class=AmmCorpsTexte>Un grand nombre de données chez la femme enceinte (plus de 1000 cas exposés) issues d’une étude de cohorte basée sur un registre et de données publiées (méta-analyses, études cliniques et registres) n'indiquent aucune augmentation du risque d'anomalies congénitales ni de la toxicité fœtale/néonatale après une exposition à la metformine dans la période périconceptionnelle et/ou pendant la grossesse.</p>
+<p class=AmmCorpsTexte>Les données quant aux effets de la metformine sur les résultats à long terme relatifs au poids des enfants exposés in utero sont limitées et peu concluantes. La metformine ne semble pas affecter le développement moteur et social des enfants exposés pendant la grossesse jusqu’à l’âge de 4 ans, bien que les données sur les résultats à long-terme soient limitées.</p>
+<p class=AmmCorpsTexte>Lorsqu’elle est cliniquement justifiée, l’utilisation de la metformine peut être envisagée pendant la grossesse et dans la période périconceptionnelle comme traitement d'appoint ou comme alternative à l'insuline.</p>
+<p class=AmmAnnexeTitre3><a name="_Toc142278927">Allaitement</a></p>
+<p class=AmmCorpsTexte>La metformine est excrétée dans le lait maternel humain. Aucun effet indésirable n’a été observé chez le nouveau-né et le nourrisson allaité. Cependant, les données disponibles étant limitées, l’allaitement n’est pas recommandé pendant le traitement par la metformine. </p>
+<p class=AmmCorpsTexte>La décision de poursuivre ou non l’allaitement doit être prise en tenant compte des bénéfices de l’allaitement et du risque potentiel d’effets indésirables pour l’enfant.</p>
+<p class=AmmAnnexeTitre3>Fertilité</p>
+<p class=AmmCorpsTexte>La fertilité des rats mâles et femelles n’a pas été affectée par l’administration de doses de metformine allant jusqu’à 600 mg/kg/jour, ce qui correspond à environ 3 fois la dose quotidienne maximale recommandée chez l’homme rapportée à la surface corporelle.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpConduite"><span id='4.7._Effets_sur_l_aptitude_à_conduire_des_véhicules_et_à_utiliser_des_machines'>4.7. Effets sur l'aptitude à conduire des véhicules et à utiliser des machines</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278929"><span lang=FR-BE>La metformine en monothérapie n’entraîne pas d’hypoglycémie et n’a donc pas d’effet sur l’aptitude à conduire des véhicules ou à utiliser des machines.</span></a></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>Par contre, il convient d’attirer l’attention du patient sur les risques de survenue d’hypoglycémie lorsque la metformine est utilisée en association avec d’autres antidiabétiques (comme les sulfamides hypoglycémiants, l’insuline, les méglitinides).</span></p>
+<p class="AmmAnnexeTitre2"><a name="RcpEffetsIndesirables"><span id='4.8._Effets_indésirables'>4.8. Effets indésirables</span></a></p>
+<p class=AmmCorpsTexte>Les effets indésirables les plus fréquents au début du traitement sont les suivants : nausées, vomissements, diarrhées, douleurs abdominales et perte d’appétit qui disparaissent spontanément dans la plupart des cas. Pour prévenir ces effets indésirables, il est recommandé de fractionner la dose de metformine en 2 ou 3 prises quotidiennes et d’augmenter progressivement les doses. </p>
+<p class=AmmCorpsTexte>Les effets indésirables suivants peuvent apparaître sous traitement par la metformine. La fréquence est définie de la manière suivante : très fréquent : &#8805; 1/10 ; fréquent : &#8805; 1/100, < 1/10 ; peu fréquent : &#8805; 1/1 000, < 1/100, rare : &#8805; 1/10 000, < 1/1 000 ; très rare : < 1/10 000.</p>
+<p class=AmmCorpsTexte>Au sein de chaque groupe de fréquence, les effets indésirables sont présentés suivant un ordre décroissant de gravité.</p>
+<p class=AmmAnnexeTitre3>Troubles du métabolisme et de la nutrition</p>
+<p class=AmmCorpsTexte>Fréquent :</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Diminution/carence en vitamine B12 (voir rubrique 4.4)</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt;page-break-after:avoid'>Très rare : </p>
+<p class=AmmListePuces1 style='text-align:justify;page-break-after:avoid'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Acidose lactique (voir rubrique 4.4)</p>
+<p class=AmmAnnexeTitre3>Affections du système nerveux</p>
+<p class=AmmCorpsTexte>Fréquent : </p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Perturbation du goût.</p>
+<p class=AmmAnnexeTitre3>Affections gastro-intestinales</p>
+<p class=AmmCorpsTexte>Très fréquent : </p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Troubles gastro-intestinaux, notamment nausées, vomissements, diarrhée, douleurs abdominales et perte d’appétit. Ces effets indésirables surviennent le plus souvent lors de l’instauration du traitement, et régressent spontanément dans la plupart des cas. Pour les prévenir, il est recommandé d’administrer la metformine en 2 ou 3 prises dans la journée, au cours ou à la fin des repas. Une augmentation progressive de la posologie peut aussi permettre d’améliorer la tolérance gastro-intestinale.</p>
+<p class=AmmAnnexeTitre3>Affections hépatobiliaires</p>
+<p class=AmmCorpsTexte>Très rare : </p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Cas isolés d’anomalies des tests de la fonction hépatique ou hépatite disparaissant à l’arrêt du traitement par la metformine.</p>
+<p class=AmmAnnexeTitre3>Affections de la peau et du tissu sous-cutané</p>
+<p class=AmmCorpsTexte>Très rare :</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Réactions cutanées comme érythème, prurit, urticaire.</p>
+<p class=AmmAnnexeTitre3>Population pédiatrique</p>
+<p class=AmmCorpsTexte>Dans les données publiées et post-marketing ainsi que dans les études cliniques menées dans une population pédiatrique d’effectif limité, âgée de 10 à 16 ans et traitée pendant un an, les effets indésirables rapportés étaient similaires à ceux rapportés chez les adultes en termes de nature et de sévérité.</p>
+<p class=AmmAnnexeTitre3>Déclaration des effets indésirables suspectés </p>
+<p class=AmmCorpsTexte>La déclaration des effets indésirables suspectés après autorisation du médicament est importante. Elle permet une surveillance continue du rapport bénéfice/risque du médicament. Les professionnels de santé déclarent tout effet indésirable suspecté via le système national de déclaration : Agence nationale de sécurité du médicament et des produits de santé (ANSM) et réseau des Centres Régionaux de Pharmacovigilance - Site internet :<span style='color:red'> </span><a href="https://signalement.social-sante.gouv.fr/">https://signalement.social-sante.gouv.fr/</a>.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpSurdosage"><span id='4.9._Surdosage'>4.9. Surdosage</span></a></p>
+<p class=AmmCorpsTexte>Il n’a pas été observé d’hypoglycémie même avec des doses de chlorhydrate de metformine atteignant 85 g bien que dans de telles conditions une acidose lactique soit survenue. Un surdosage important de metformine ou l’existence de risques concomitants peuvent conduire à une acidose lactique. L’acidose lactique est une urgence médicale et doit être traitée en milieu hospitalier. Le traitement le plus efficace est l’élimination des lactates et de la metformine par hémodialyse.</p>
+<p class="AmmAnnexeTitre1"><a name="RcpPropPharmacologiques"><span id='5._PROPRIETES_PHARMACOLOGIQUES'>5. PROPRIETES PHARMACOLOGIQUES</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpPropPharmacologiques" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpPropPharmacologiques' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class="AmmAnnexeTitre2"><a name="RcpPropPharmacodynamiques"><span id='5.1._Propriétés_pharmacodynamiques'>5.1. Propriétés pharmacodynamiques</span></a></p>
+<p class=AmmCorpsTexteGras><a name="_Toc142278933">Classe pharmacothérapeutique : Antidiabétiques oraux. Biguanides, code ATC : A10BA02</a><span style='font-size:8.0pt'>.</span></p>
+<p class=AmmAnnexeTitre3>Mécanisme d’action</p>
+<p class=AmmCorpsTexte>La metformine est un biguanide possédant des effets antihyperglycémiants sur l’hyperglycémie basale et postprandiale. Elle ne stimule pas la sécrétion d’insuline, et par conséquent ne provoque pas d’hypoglycémie. </p>
+<p class=AmmCorpsTexte>La metformine réduit l’hyperinsulinémie basale et, en association avec l’insuline, les besoins en insuline.</p>
+<p class=AmmCorpsTexte>La metformine exerce son action antihyperglycémiante par l’intermédiaire de multiples mécanismes.</p>
+<p class=AmmCorpsTexte>La metformine réduit la production hépatique de glucose.</p>
+<p class=AmmCorpsTexte>La metformine favorise la captation et l’utilisation périphérique du glucose, en partie en augmentant l’action de l’insuline.</p>
+<p class=AmmCorpsTexte>La metformine modifie le « turnover » intestinal du glucose : la captation provenant de la circulation est augmentée et l’absorption provenant des aliments est diminuée. Parmi les autres mécanismes attribués à l’intestin, figurent une augmentation de la libération de glucagon-like peptide 1 (GLP-1) et une baisse de la résorption d’acide biliaire. La metformine modifie le microbiome intestinal.</p>
+<p class=AmmCorpsTexte><a name="_Hlk114557183">La metformine peut améliorer le profil lipidique des individus présentant une hyperlipidémie</a>.</p>
+<p class=AmmCorpsTexte>Dans les études cliniques, l’utilisation de la metformine était associée à une stabilité pondérale ou une modeste perte de poids.</p>
+<p class=AmmCorpsTexte>La metformine est un activateur de l’adénosine monophosphate-protéine-kinase (AMPK) et augmente la capacité de transport de tous les types de transporteurs membranaires du glucose (GLUT).</p>
+<p class=AmmAnnexeTitre3>Efficacité et sécurité clinique</p>
+<p class=AmmCorpsTexte>L’étude prospective randomisée UKPDS a permis d’établir le bénéfice à long terme d’un contrôle intensif de la glycémie chez des patients adultes présentant un diabète de type 2.</p>
+<p class=AmmCorpsTexte>L’analyse des résultats chez des patients en surcharge pondérale, traités par la metformine après échec du régime alimentaire seul a montré :</p>
+<p class=AmmListePuces1 style='text-align:justify;page-break-after:avoid'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Une réduction significative du risque absolu de tout type de complication liée au diabète dans le groupe metformine (29,8 événements pour 1000 années-patients), par rapport au régime seul (43,3 événements pour 1000 années-patients), p=0,0023, et par rapport à des groupes combinés de monothérapies par sulfamides hypoglycémiants et insuline (40,1 événements pour 1000 années-patients), p=0,0034 ;</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Une réduction significative du risque absolu de mortalité liée au diabète : metformine 7,5 événements pour 1000 années-patients, régime seul 12,7 événements pour 1000 années-patients, p=0,017 ;</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Une réduction significative du risque absolu de mortalité globale : metformine 13,5 événements pour 1000 années-patients, par rapport au régime seul 20,6 événements pour 1000 années-patients (p=0,011) et par rapport à des groupes combinés de monothérapies par sulfamides hypoglycémiants et insuline 18,9 événements pour 1000 années-patients (p=0,021) ;</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Une réduction significative du risque absolu d’infarctus du myocarde : metformine 11 événements pour 1000 années-patients, régime seul 18 événements pour 1000 années-patients (p=0,01).</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>Lorsque la metformine a été utilisée en seconde intention en association avec un sulfamide hypoglycémiant, le bénéfice clinique n’a pas été démontré.</p>
+<p class=AmmCorpsTexte>Dans le diabète de type 1, l’association de la metformine avec l’insuline a été utilisée chez certains patients, mais le bénéfice clinique de cette association n’a pas été formellement démontré.</p>
+<p class=AmmAnnexeTitre3>Population pédiatrique</p>
+<p class=AmmCorpsTexte>Des études cliniques contrôlées, menées dans une population pédiatrique d’effectif limité, âgée de 10 à 16 ans et traitée pendant un an, ont montré une réponse glycémique similaire à celle observée chez l’adulte.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpPropPharmacocinetiques"><span id='5.2._Propriétés_pharmacocinétiques'>5.2. Propriétés pharmacocinétiques</span></a></p>
+<p class=AmmAnnexeTitre3><a name="_Toc142278934">Absorption</a></p>
+<p class=AmmCorpsTexte>Après administration par voie orale d’un comprimé de chlorhydrate de metformine, la concentration maximale plasmatique (C<sub>max</sub>) est atteinte en 2,5 heures (T<sub>max</sub>) environ. La biodisponibilité absolue d’un comprimé de chlorhydrate de metformine de 500 mg ou de 850 mg est environ de 50 à 60 % chez le sujet sain. Après administration orale, la fraction non absorbée retrouvée dans les fèces a été de 20 à 30 %.</p>
+<p class=AmmCorpsTexte>Après administration orale, l’absorption de la metformine est saturable et incomplète. Il semble que l’absorption de la metformine soit non linéaire.</p>
+<p class=AmmCorpsTexte>Aux doses et schémas posologiques recommandés de metformine, les concentrations plasmatiques à l’état d’équilibre sont atteintes en 24 à 48 heures, et restent généralement inférieures à 1 µg/mL. Dans des essais cliniques contrôlés, les concentrations plasmatiques maximales de metformine (C<sub>max</sub>) n’ont pas excédé 5 µg/mL, même aux posologies maximales.</p>
+<p class=AmmCorpsTexte>L’alimentation diminue et ralentit légèrement l’absorption de la metformine. Après administration orale d’un comprimé à 850 mg, il a été observé une diminution du pic de concentration plasmatique de 40 %, une diminution de 25 % de l’AUC (aire sous la courbe) et un allongement de 35 minutes du délai nécessaire pour atteindre le pic des concentrations plasmatiques. La traduction clinique de la diminution de ces paramètres reste inconnue.</p>
+<p class=AmmAnnexeTitre3>Distribution</p>
+<p class=AmmCorpsTexte>La liaison aux protéines plasmatiques est négligeable. La metformine diffuse dans les érythrocytes. Le pic sanguin est inférieur au pic plasmatique et apparaît approximativement au même moment. Les érythrocytes représentent très probablement un compartiment secondaire de distribution. Le volume de distribution (Vd) moyen est compris entre 63 et 276 litres.</p>
+<p class=AmmAnnexeTitre3>Biotransformation</p>
+<p class=AmmCorpsTexte>La metformine est excrétée dans l’urine sous forme inchangée. Aucun métabolite n’a été identifié chez l’homme.</p>
+<p class=AmmAnnexeTitre3>Élimination</p>
+<p class=AmmCorpsTexte>La clairance rénale de la metformine est supérieure à 400 mL/mn, ce qui indique une élimination par filtration glomérulaire et par sécrétion tubulaire de la metformine. Après une administration orale, la demi-vie apparente d’élimination terminale est d’environ 6,5 heures.</p>
+<p class=AmmCorpsTexte>En cas d’altération de la fonction rénale, la clairance rénale est réduite de manière proportionnelle à celle de la créatinine. Ce phénomène conduit à un allongement de la demi-vie d’élimination, ce qui entraîne une augmentation des concentrations plasmatiques de metformine.</p>
+<p class=AmmAnnexeTitre3>Caractéristiques des groupes de patients particuliers</p>
+<p class=AmmAnnexeTitre4>Insuffisance rénale</p>
+<p class=AmmCorpsTexte>Les données disponibles chez les sujets souffrant d’une insuffisance rénale modérée étant rares, aucune estimation fiable de l’exposition systémique à la metformine n’a pu être réalisée dans ce sous-groupe par rapport aux sujets ayant une fonction rénale normale. Par conséquent, l’adaptation posologique devra être effectuée en fonction de l'efficacité clinique et de la tolérance (voir rubrique 4.2).</p>
+<p class=AmmAnnexeTitre4>Population pédiatrique</p>
+<p class=AmmCorpsTexte>Etude à dose unique : après une dose unique de chlorhydrate de metformine 500 mg, le profil pharmacocinétique chez l’enfant était similaire à celui observé chez des adultes sains.</p>
+<p class=AmmCorpsTexte>Etude à doses répétées : les données sont réduites à une étude. Après administration de doses répétées de 500 mg deux fois par jour pendant 7 jours à des enfants et des adolescents, la concentration plasmatique maximale (C<sub>max</sub>) et l’exposition systémique (AUC<sub>0-t</sub>) ont été réduites d’environ 33 % et 40 % respectivement en comparaison à des adultes diabétiques ayant reçu des doses répétées de 500 mg deux fois par jour pendant 14 jours. Comme les posologies sont adaptées de façon individuelle en fonction du contrôle glycémique, ces résultats ont une pertinence clinique limitée.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpSecuritePreclinique"><span id='5.3._Données_de_sécurité_préclinique'>5.3. Données de sécurité préclinique</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278935">Les données non cliniques issues des études conventionnelles de pharmacologie de sécurité, toxicologie en administration répétée, génotoxicité, cancérogénèse, et de toxicité reproductive, n’ont pas révélé de risque particulier pour l’homme.</a></p>
+<p class="AmmAnnexeTitre1"><a name="RcpDonneesPharmaceutiques"><span id='6._DONNEES_PHARMACEUTIQUES'>6. DONNEES PHARMACEUTIQUES</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpDonneesPharmaceutiques" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpDonneesPharmaceutiques' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class="AmmAnnexeTitre2"><a name="RcpListeExcipients"><span id='6.1._Liste_des_excipients'>6.1. Liste des excipients</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278937"><u>Noyau</u> : povidone K30, stéarate de magnésium.</a></p>
+<p class=AmmCorpsTexte><u>Pelliculage</u> : hypromellose, macrogol 400, macrogol 8000.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpIncompatibilites"><span id='6.2._Incompatibilités'>6.2. Incompatibilités</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278938">Sans objet.</a></p>
+<p class="AmmAnnexeTitre2"><a name="RcpDureeConservation"><span id='6.3._Durée_de_conservation'>6.3. Durée de conservation</span></a></p>
+<p class=AmmCorpsTexte>4 ans.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpPrecConservation"><span id='6.4._Précautions_particulières_de_conservation'>6.4. Précautions particulières de conservation</span></a></p>
+<p class=AmmCorpsTexte><a name="_Toc142278940"><span lang=FR-BE>Pas de précautions particulières de conservation.</span></a></p>
+<p class="AmmAnnexeTitre2"><a name="RcpEmballage"><span id='6.5._Nature_et_contenu_de_l_emballage_extérieur_'>6.5. Nature et contenu de l'emballage extérieur </span></a></p>
+<p class=AmmCorpsTexte>1 (x30), 20, 30, 50, 60 90, 100, 120, 180, 600 comprimés sous plaquettes (PVC/Aluminium) ou en flacon plastique (polyéthylène) avec bouchon de sécurité à l’épreuve des enfants (polypropylène).</p>
+<p class=AmmCorpsTexte>Toutes les présentations peuvent ne pas être commercialisées.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpPrecEmpl"><span id='6.6._Précautions_particulières_d_élimination_et_de_manipulation'>6.6. Précautions particulières d’élimination et de manipulation</span></a></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>Tout médicament non utilisé ou déchet doit être éliminé conformément à la réglementation en vigueur.</span></p>
+<p class="AmmAnnexeTitre1"><a name="RcpTitulaireAmm"><span id='7._TITULAIRE_DE_L’AUTORISATION_DE_MISE_SUR_LE_MARCHE'>7. TITULAIRE DE L’AUTORISATION DE MISE SUR LE MARCHE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpTitulaireAmm" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpTitulaireAmm' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'><a name="_Toc142278943">MERCK SANTE S.A.S.</a></p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>37, RUE SAINT ROMAIN</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>69379 LYON CEDEX 08</p>
+<p class="AmmAnnexeTitre1"><a name="RcpNumAutor"><span id='8._NUMERO(S)_D’AUTORISATION_DE_MISE_SUR_LE_MARCHE'>8. NUMERO(S) D’AUTORISATION DE MISE SUR LE MARCHE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpNumAutor" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpNumAutor' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmListePuces1><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>34009 356 017 1 1 : 30 comprimés sous plaquettes (PVC/Aluminium).</p>
+<p class=AmmListePuces1><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>34009 563 259 0 0 : 50 comprimés sous plaquettes (PVC/Aluminium).</p>
+<p class=AmmListePuces1><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>34009 356 020 2 2 : 60 comprimés sous plaquettes (PVC/Aluminium).</p>
+<p class=AmmListePuces1><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>34009 356 023 1 2 : 90 comprimés sous plaquettes (PVC/Aluminium).</p>
+<p class="AmmAnnexeTitre1"><a name="RcpPremiereAutorisation"><span id='9._DATE_DE_PREMIERE_AUTORISATION/DE_RENOUVELLEMENT_DE_L’AUTORISATION'>9. DATE DE PREMIERE AUTORISATION/DE RENOUVELLEMENT DE L’AUTORISATION</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpPremiereAutorisation" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpPremiereAutorisation' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexte><a name="_Toc142278945">[à compléter ultérieurement par le titulaire]</a></p>
+<p class="AmmAnnexeTitre1"><a name="RcpDateRevision"><span id='10._DATE_DE_MISE_A_JOUR_DU_TEXTE'>10. DATE DE MISE A JOUR DU TEXTE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpDateRevision" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpDateRevision' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexte><a name="_Toc142278946">[à compléter ultérieurement par le titulaire]</a></p>
+<p class="AmmAnnexeTitre1"><a name="RcpDosimetrie"><span id='11._DOSIMETRIE'>11. DOSIMETRIE</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpDosimetrie" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpDosimetrie' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexte>Sans objet.</p>
+<p class="AmmAnnexeTitre1"><a name="RcpInstPrepRadioph"><span id='12._INSTRUCTIONS_POUR_LA_PREPARATION_DES_RADIOPHARMACEUTIQUES'>12. INSTRUCTIONS POUR LA PREPARATION DES RADIOPHARMACEUTIQUES</span></a><a class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage" aria-label="Redirection vers le haut de page" aria-describedby="tooltip-rpc-page-top-RcpInstPrepRadioph" href="#top"></a></p><span id='tooltip-rpc-page-top-RcpInstPrepRadioph' class='fr-tooltip fr-placement' role='tooltip' aria-hidden='true'>Redirection vers le haut de page</span>
+<p class=AmmCorpsTexte><a name="_Toc142278948">Sans objet.</a></p>
+<div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0cm 0cm 0cm'>
+<p class="AmmAnnexeTitre"><a name="RcpCondPrescription">CONDITIONS DE PRESCRIPTION ET DE DELIVRANCE</a></p>
+</div>
+<p class=AmmCorpsTexte>Liste I.</p>
+<b><span style='font-size:12.0pt;font-family:"Arial",sans-serif;color:#0B3D92;
+text-transform:uppercase'><br clear=all>
+</span></b>
+</BODY>
+</HTML>
+
+      </div>
+      </div>
+</div>
+                </div>
+              
+
+                              <div id="tabpanel-bon-usage-panel" class="fr-tabs__panel" role="tabpanel"
+                     aria-labelledby="tabpanel-bon-usage"
+                     tabindex="0">
+                  <div class="fr-header-section-page-info">
+  <section class="fr-mb-3v fr-py-3v" id="top">
+    <div class="fr-grid-row fr-grid-row--gutters">
+
+      
+      <div class="fr-col-12 fr-col-md">
+        <div class="fr-editor">
+
+          
+          
+          
+          
+          
+                      <div class="fr-grid-row">
+              <div class="fr-col">
+                <h5 id="heading-informations-importantes" role="heading" aria-level="5">
+                  <span class="fr-icon-information-line text-color-orange" aria-hidden="true"></span> Informations
+                  importantes
+                  <a class="fr-link fr-icon-arrow-up-fill fr-link--icon-left lien-retour-hautdepage" href="#top"
+                     id="section-glossaire__top_link" role="link"
+                     aria-describedby="tooltip-link-page-top"
+                     aria-label="Redirection vers le haut de page"></a>
+                  <span id="tooltip-link-page-top" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+                      Redirection vers le haut de page
+                    </span>
+                </h5>
+                <p aria-labelledby="heading-informations-importantes">Les informations importantes disponibles pour ce médicament sont les suivantes : <br /><ul id="liste_infos_importantes" role="list"><li role='listitem'>    <a  target='_blank'    href='https://ansm.sante.fr/actualites/acidose-lactique-et-metformine-un-risque-evitable'>Acidose lactique et metformine : un risque évitable</a></li></ul></p>
+              </div>
+            </div>
+          
+          
+          
+                  </div>
+      </div>
+    </div>
+  </section>
+</div>
+                </div>
+              
+                              <div id="tabpanel-notice-panel" class="fr-tabs__panel" role="tabpanel" aria-labelledby="tabpanel-notice"
+                     tabindex="0">
+                  <div class="fr-container">
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-4">
+      <nav class="fr-sidemenu  fr-sidemenu--sticky-full-height" aria-labelledby="fr-sidemenu-title">
+        <div class="fr-sidemenu__inner">
+          <button role="button" class="fr-sidemenu__btn" aria-controls="menu-776" aria-expanded="false"
+                  aria-label="Menu principal : Notice"> Sommaire de la notice
+          </button>
+          <div class="fr-collapse" id="menu-776">
+            <ul class="fr-sidemenu__list">
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#Dénomination_du_médicament"
+                     aria-label="Dénomination du médicament (Lien de redirection)">
+                    Dénomination du médicament
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#Encadré"
+                     aria-label="Encadré (Lien de redirection)">
+                    Encadré
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#Que_contient_cette_notice_?"
+                     aria-label="Que contient cette notice ? (Lien de redirection)">
+                    Que contient cette notice ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#1._QU_EST-CE_QUE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_ET_DANS_QUELS_CAS_EST-IL_UTILISE_?"
+                     aria-label="1. QU’EST-CE QUE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ET DANS QUELS CAS EST-IL UTILISE ? (Lien de redirection)">
+                    1. QU’EST-CE QUE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ET DANS QUELS CAS EST-IL UTILISE ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#2._QUELLES_SONT_LES_INFORMATIONS_A_CONNAITRE_AVANT_DE_PRENDRE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?"
+                     aria-label="2. QUELLES SONT LES INFORMATIONS A CONNAITRE AVANT DE PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ? (Lien de redirection)">
+                    2. QUELLES SONT LES INFORMATIONS A CONNAITRE AVANT DE PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#3._COMMENT_PRENDRE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?"
+                     aria-label="3. COMMENT PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ? (Lien de redirection)">
+                    3. COMMENT PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#4._QUELS_SONT_LES_EFFETS_INDESIRABLES_EVENTUELS_?"
+                     aria-label="4. QUELS SONT LES EFFETS INDESIRABLES EVENTUELS ? (Lien de redirection)">
+                    4. QUELS SONT LES EFFETS INDESIRABLES EVENTUELS ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#5._COMMENT_CONSERVER_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?"
+                     aria-label="5. COMMENT CONSERVER GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ? (Lien de redirection)">
+                    5. COMMENT CONSERVER GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?
+                  </a>
+                </li>
+                              <li class="fr-sidemenu__item">
+                  <a class="fr-sidemenu__link" href="#6._CONTENU_DE_L_EMBALLAGE_ET_AUTRES_INFORMATIONS"
+                     aria-label="6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS (Lien de redirection)">
+                    6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS
+                  </a>
+                </li>
+                          </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div id="contenu" class="fr-col-12 fr-col-md-8 fr-py-12v">
+      <div class="fr-grid-row--right fr-col-md fr-mb-7v fr-no-print print-div">
+        <button aria-label="Imprimer fiche info du médicament : GLUCOPHAGE 1000 mg, comprimé pelliculé sécable - Médicament  - BDPM" class="fr-link print-button">
+          <span aria-hidden="true" class="fr-icon-printer-fill"></span>
+          <span class="sr-only" rel="noopener noreferrer">Imprimer</span>
+        </button>
+      </div>
+            <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//FR" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<!-- template_9 -->
+<HTML>
+  <HEAD>
+    
+    <META name="organization" content="ANSM : Agence Nationale de Sécurité du Médicament et des Produit de santé">
+    <META name="description" content="Notice patient">
+    <META name="keywords" content="GLUCOPHAGE 1000 mg, comprimé pelliculé sécable, Médicament, spécialité pharmaceutique, RCP, Notice, Dénomination, Forme pharmaceutique, Indications, Contre-indications, Effets secondaires">
+    <TITLE>Notice patient</TITLE>
+    
+  </HEAD>
+  <BODY>
+
+<p class="DateNotif">ANSM - Mis à jour le : 10/02/2026</p>
+    <p class="AmmNoticeTitre1">
+        <a name="Ann3bDenomination"><span id='Dénomination_du_médicament'>Dénomination du médicament</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-notice-page-top-Ann3bDenomination"></a>
+        <span id="tooltip-notice-page-top-Ann3bDenomination" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexteGras align=center style='text-align:center'><a name="_Toc142278999">GLUCOPHAGE 1000 mg, comprimé pelliculé sécable</a></p>
+<p class=AmmCorpsTexteGras align=center style='text-align:center'>Chlorhydrate de metformine</p>
+    <p class="AmmNoticeTitre1">
+        <a name="Ann3bEncadre"><span id='Encadré'>Encadré</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-notice-page-top-Ann3bEncadre"></a>
+        <span id="tooltip-notice-page-top-Ann3bEncadre" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexteGras><a name="_Toc142279000"><span lang=FR-BE>Veuillez lire attentivement cette notice avant de prendre ce médicament car elle contient des informations importantes pour vous.</span></a></p>
+<p class=AmmListePuces1><span lang=FR-BE style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span><span lang=FR-BE>Gardez cette notice. Vous pourriez avoir besoin de la relire.</span></p>
+<p class=AmmListePuces1><span lang=FR-BE style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span><span lang=FR-BE>Si vous avez d’autres questions, interrogez votre médecin ou votre pharmacien.</span></p>
+<p class=AmmListePuces1><span lang=FR-BE style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span><span lang=FR-BE>Ce médicament vous a été personnellement prescrit. Ne le donnez pas à d’autres personnes. Il pourrait leur être nocif, même si les signes de leur maladie sont identiques aux vôtres.</span></p>
+<p class=AmmListePuces1><span lang=FR-BE style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span><span lang=FR-BE>Si vous ressentez un quelconque effet indésirable, parlez-en à votre médecin ou votre pharmacien. Ceci s’applique aussi à tout effet indésirable qui ne serait pas mentionné dans cette notice. </span>Voir rubrique 4.</p>
+    <p class="AmmNoticeTitre1">
+        <a name="Ann3bSomm"><span id='Que_contient_cette_notice_?'>Que contient cette notice ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-notice-page-top-Ann3bSomm"></a>
+        <span id="tooltip-notice-page-top-Ann3bSomm" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'>1. Qu'est-ce que GLUCOPHAGE 1000 mg, comprimé pelliculé sécable et dans quels cas est-il utilisé ?</p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'>2. Quelles sont les informations à connaître avant de prendre GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'>3. Comment prendre GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'>4. Quels sont les effets indésirables éventuels ?</p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'>5. Comment conserver GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</p>
+<p class=AmmCorpsTexte style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:14.2pt;margin-bottom:.0001pt;text-indent:-14.2pt'><span style='color:black'>6. Contenu de l’emballage et autres informations.</span></p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bQuestceque"><span id='1._QU_EST-CE_QUE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_ET_DANS_QUELS_CAS_EST-IL_UTILISE_?'>1. QU’EST-CE QUE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ET DANS QUELS CAS EST-IL UTILISE ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bQuestceque"></a>
+        <span id="tooltip-annexe-page-top-Ann3bQuestceque" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexte><a name="_Toc142279003">Classe pharmacothérapeutique - code ATC : A10BA02</a></p>
+<p class=AmmCorpsTexte>GLUCOPHAGE contient de la metformine. C’est un médicament utilisé pour traiter le diabète. Il appartient à la classe de médicaments appelés les biguanides.</p>
+<p class=AmmCorpsTexte>L’insuline est une hormone produite par le pancréas et permettant à votre corps de récupérer le glucose (sucre) qui est dans le sang. Votre corps utilise le glucose pour produire de l’énergie ou le stocke pour l’utiliser plus tard.</p>
+<p class=AmmCorpsTexte>Lorsque vous avez du diabète, votre pancréas ne produit pas suffisamment d’insuline ou votre corps n’est pas capable d’utiliser correctement l’insuline qu’il produit. Ceci aboutit à un taux de glucose élevé dans votre sang. GLUCOPHAGE aide à faire baisser votre taux de glucose sanguin jusqu’à un niveau aussi normal que possible.</p>
+<p class=AmmCorpsTexte>Si vous êtes un adulte en surpoids, la prise de GLUCOPHAGE à long terme permet également d’aider à limiter les risques de complications associées au diabète. GLUCOPHAGE est associé à une stabilité pondérale ou une modeste perte de poids.</p>
+<p class=AmmCorpsTexte>GLUCOPHAGE est utilisé pour traiter le diabète de type 2 (aussi appelé « diabète non insulino-dépendant ») lorsque le régime alimentaire et l’exercice physique seuls n’ont pas suffi à contrôler le taux de glucose sanguin. Il est particulièrement utilisé chez les patients en surpoids.</p>
+<p class=AmmCorpsTexte>Les patients adultes pourront prendre GLUCOPHAGE seul ou avec d’autres médicaments contre le diabète (des médicaments à avaler ou de l’insuline).</p>
+<p class=AmmCorpsTexte>Les enfants de 10 ans et plus et les adolescents pourront prendre GLUCOPHAGE seul ou avec l’insuline.</p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bInfoNecessaires"><span id='2._QUELLES_SONT_LES_INFORMATIONS_A_CONNAITRE_AVANT_DE_PRENDRE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?'>2. QUELLES SONT LES INFORMATIONS A CONNAITRE AVANT DE PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bInfoNecessaires"></a>
+        <span id="tooltip-annexe-page-top-Ann3bInfoNecessaires" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexteGras><a name="_Toc142279015">Ne prenez jamais GLUCOPHAGE 1000 mg, comprimé pelliculé sécable :</a></p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous êtes allergique (hypersensible) à la metformine ou à l’un des autres composants contenus dans ce médicament, mentionnés dans la rubrique 6</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous avez des problèmes hépatiques</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous souffrez d’une détérioration sévère de la fonction rénale</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous avez un diabète non contrôlé avec, par exemple, une hyperglycémie sévère (taux élevé de glucose dans le sang), des nausées, des vomissements, une diarrhée, une perte de poids rapide, une acidose lactique (voir « Risque d'acidose lactique » ci-dessous) ou une acidocétose. En cas d'acidocétose, les substances appelées « corps cétoniques » s’accumulent dans le sang ce qui peut conduire à un pré-coma diabétique. Les symptômes comprennent des douleurs à l'estomac, une respiration rapide et profonde, une somnolence ou si votre haleine présente une odeur fruitée inhabituelle</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous avez perdu trop d’eau (déshydratation), par exemple suite à une diarrhée persistante ou sévère, ou si vous avez vomi plusieurs fois d’affilée. La déshydratation peut entraîner des problèmes de reins qui peuvent vous mettre en danger d’acidose lactique (voir « Avertissements et précautions »)</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous avez une infection grave, par exemple une infection des poumons ou des bronches, ou une infection des reins. Des infections sévères peuvent entraîner des problèmes de reins qui peuvent vous mettre en danger d’acidose lactique (voir « Avertissements et précautions »)</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous prenez un traitement contre l’insuffisance cardiaque aiguë ou si vous avez récemment eu une crise cardiaque, si vous souffrez de graves problèmes de circulation sanguine (tel un choc) ou si vous avez des difficultés respiratoires. Ceci peut entraîner un manque d’apport en oxygène des tissus, qui peut vous mettre en danger d’acidose lactique (voir « Avertissements et précautions »)</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>si vous consommez beaucoup d’alcool</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>Si l’un des cas ci-dessus s’applique à vous, parlez-en à votre médecin avant de commencer à prendre ce médicament.</p>
+<p class=AmmCorpsTexteGras>Veillez à demander conseil à votre médecin si :</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>vous devez passer un examen radiographique ou un scanner qui pourrait nécessiter l’injection d’un produit de contraste à base d’iode dans votre circulation sanguine</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>vous devez subir une intervention chirurgicale majeure</p>
+<p class=AmmCorpsTexte>Vous devez arrêter de prendre GLUCOPHAGE un certain temps avant et après de tels examens ou interventions chirurgicales. Votre médecin décidera si vous avez besoin ou non d’un traitement de remplacement pendant cette période. Il est important que vous suiviez précisément les instructions de votre médecin.</p>
+<p class=AmmCorpsTexteGras>Avertissements et précautions</p>
+<p class=AmmCorpsTexteGras><span lang=FR-BE>Risque d’acidose lactique </span></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>GLUCOPHAGE peut provoquer un effet indésirable rare, mais très grave, appelé « acidose lactique», en particulier si vos reins ne fonctionnent pas correctement. Le risque de développer une acidose lactique </span>augmente également en cas de diabète mal contrôlé, d’infections graves, de jeûne prolongé ou de consommation d'alcool, de déshydratation (voir informations complémentaires ci-dessous), de problèmes au foie et toutes autres affections médicales pour lesquelles une partie du corps reçoit un apport réduit en oxygène (les maladies cardiaques aiguës sévères, par exemple).</p>
+<p class=AmmCorpsTexte>Si l’une de ces situations s’applique à vous, adressez-vous à votre médecin pour recevoir des instructions supplémentaires.</p>
+<p class=AmmCorpsTexte><span class=AmmCorpsTexteGrasCar>Arrêtez de prendre GLUCOPHAGE pendant une courte période si vous souffrez d’une affection susceptible d’être associée à une déshydratation</span> (perte importante de liquides corporels) tels des vomissements sévères, de la diarrhée, de la fièvre, une exposition à la chaleur ou si vous buvez moins de liquides que d’habitude. Adressez-vous à votre médecin pour obtenir des instructions supplémentaires.<span class=AmmCorpsTexteGrasCar> </span></p>
+<p class=AmmCorpsTexte><span class=AmmCorpsTexteGrasCar>Arrêtez de prendre GLUCOPHAGE et contactez immédiatement un médecin ou l’hôpital le plus proche si vous présentez les symptômes d’une acidose lactique</span>, car cette affection peut entraîner un coma. </p>
+<p class=AmmCorpsTexte>Les symptômes de l’acidose lactique comprennent :</p>
+<p class=AmmListePuces1><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>vomissements</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>maux d’estomac (douleurs abdominales)</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>crampes musculaires</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>sensation générale de malaise associée à une grande fatigue</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>difficultés à respirer</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>diminution de la température corporelle et du rythme cardiaque</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>L’acidose lactique est une urgence médicale qui doit être traitée à l’hôpital.</p>
+<p class=AmmCorpsTexteGras><a name="_Hlk188617508">Adressez-vous rapidement à votre médecin pour obtenir des instructions si :</a></p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>une maladie génétique héréditaire touchant les mitochondries (les éléments qui produisent l’énergie dans les cellules) vous a été diagnostiquée, telle que le syndrome MELAS (encéphalomyopathie mitochondriale, acidose lactique et pseudo-épisodes vasculaires cérébraux) ou un diabète avec surdité de transmission maternelle (MIDD) ;</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>vous présentez un ou plusieurs des symptômes suivants après avoir commencé à prendre la metformine : convulsions, déclin des capacités cognitives, difficultés à effectuer des mouvements, symptômes indiquant des lésions nerveuses (par exemple, douleur ou engourdissement), migraine et surdité.</p>
+<p class=AmmCorpsTexte style='margin-top:6.0pt'>Si vous devez subir une opération chirurgicale importante, arrêtez de prendre GLUCOPHAGE au moment de l’opération et pendant un certain temps après l’intervention. Votre médecin décidera du moment où vous devrez arrêter et reprendre votre traitement par GLUCOPHAGE.</p>
+<p class=AmmCorpsTexte><span lang=FR-BE>GLUCOPHAGE à lui seul ne provoque pas d’hypoglycémie (taux de sucre dans le sang trop faible). Cependant, si vous prenez GLUCOPHAGE en même temps que d’autres médicaments pour traiter le diabète qui peuvent engendrer une hypoglycémie (comme les sulfamides hypoglycémiants, l’insuline, les méglitinides), il y a un risque d’hypoglycémie. Si vous ressentez des symptômes d’hypoglycémie, tels que des faiblesses, des vertiges, une augmentation de la transpiration, des battements de cœur rapides, des troubles de la vision ou des difficultés à vous concentrer, boire ou manger quelque chose contenant du sucre devrait vous aider à vous sentir mieux.</span></p>
+<p class=AmmCorpsTexte>Pendant votre traitement par GLUCOPHAGE, votre médecin contrôlera votre fonction rénale au moins une fois par an ou plus fréquemment si vous êtes âgé(e) et/ou si votre fonction rénale s’est détériorée.</p>
+<p class=AmmCorpsTexteGras>Enfants</p>
+<p class=AmmCorpsTexte>Sans objet.</p>
+<p class=AmmCorpsTexteGras>Autres médicaments et GLUCOPHAGE 1000 mg, comprimé pelliculé sécable</p>
+<p class=AmmCorpsTexte>Si vous devez recevoir une injection d’un produit de contraste contenant de l’iode, par exemple, pour une radiographie ou un scanner, vous devrez arrêter de prendre GLUCOPHAGE avant ou au moment de l’injection. Votre médecin décidera du moment où vous devrez arrêter et reprendre la prise de votre traitement par GLUCOPHAGE.</p>
+<p class=AmmCorpsTexte>Informez votre médecin si vous prenez, avez récemment pris ou pourriez prendre tout autre médicament. Vous devrez peut-être passer plus fréquemment des tests de la glycémie ou de la fonction rénale ou votre médecin devra peut-être ajuster la posologie de GLUCOPHAGE. Il est particulièrement important de signaler les médicaments suivants :</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>les médicaments qui augmentent la production d’urine (diurétiques)</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>des médicaments utilisés pour traiter la douleur et l’inflammation (AINS ou inhibiteurs de la COX-2, tels que l’ibuprofène et le célécoxib)</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>certains médicaments utilisés pour traiter l'hypertension artérielle (inhibiteurs de l’ECA et antagonistes des récepteurs de l’angiotensine II)</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>agonistes des récepteurs bêta-2-adrénergiques comme le salbutamol ou la terbutaline (utilisés pour traiter l’asthme)</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>corticostéroïdes (utilisés pour traiter diverses affections, notamment des inflammations sévères de la peau ou l’asthme)</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>les médicaments qui peuvent modifier la quantité de GLUCOPHAGE dans le sang, en particulier si vous avez une fonction rénale réduite (comme le verapamil, la rifampicine, la cimétidine, le dolutégravir, la ranolazine, le triméthoprime, le vandetanib, l'isavuconazole, le crizotinib et l'olaparib)</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>autres médicaments utilisés pour traiter le diabète</p>
+<p class=AmmCorpsTexteGras>GLUCOPHAGE 1000 mg, comprimé pelliculé sécable avec de l’alcool</p>
+<p class=AmmCorpsTexte>Éviter une consommation excessive d'alcool pendant la prise de GLUCOPHAGE, car cela peut augmenter le risque d’acidose lactique (voir la rubrique « Avertissements et précautions »).</p>
+<p class=AmmCorpsTexteGras><a name="_Toc142279012">Grossesse et allaitement</a></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>Si vous êtes enceinte, pensez être enceinte ou planifiez une grossesse, parlez-en à votre médecin au cas où il soit nécessaire de modifier votre traitement ou le suivi de votre glycémie.</span></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>Ce médicament n’est pas recommandé si vous allaitez votre enfant ou si vous avez l’intention de le faire.</span></p>
+<p class=AmmCorpsTexteGras>Conduite de véhicules et utilisation de machines</p>
+<p class=AmmCorpsTexte>GLUCOPHAGE à lui seul ne provoque pas d’hypoglycémie (taux de sucre dans le sang trop faible). Ceci signifie qu’il n’aura pas d’effet sur votre aptitude à conduire des véhicules ou à utiliser des machines.</p>
+<p class=AmmCorpsTexte>Par contre, faites particulièrement attention si vous prenez GLUCOPHAGE avec d’autres médicaments contre le diabète qui peuvent, eux, provoquer une hypoglycémie (comme les sulfamides hypoglycémiants, l’insuline, les méglitinides). Les symptômes de l’hypoglycémie sont notamment des faiblesses, des vertiges, une augmentation de la transpiration, des battements de cœur rapides, des troubles de la vision ou des difficultés à se concentrer. Ne conduisez pas ou n’utilisez pas de machines si vous commencez à ressentir ces symptômes.</p>
+<p class=AmmCorpsTexteGras>GLUCOPHAGE 1000 mg, comprimé pelliculé sécable contient</p>
+<p class=AmmCorpsTexte>Sans objet.</p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bCommentPrendre"><span id='3._COMMENT_PRENDRE_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?'>3. COMMENT PRENDRE GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bCommentPrendre"></a>
+        <span id="tooltip-annexe-page-top-Ann3bCommentPrendre" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexte><a name="_Toc142279021">Veillez à toujours prendre ce médicament en suivant exactement les indications de votre médecin. Vérifiez auprès de votre médecin ou pharmacien en cas de doute. </a></p>
+<p class=AmmCorpsTexte>GLUCOPHAGE ne remplace pas les bienfaits d’une bonne hygiène de vie. Continuez de suivre les conseils diététiques de votre médecin et faites régulièrement de l’exercice.</p>
+<p class=AmmCorpsTexteGras>Dose recommandée</p>
+<p class=AmmCorpsTexte><u>Chez les enfants de 10 ans et plus et les adolescents</u>, le traitement commence habituellement par 500 mg ou 850 mg de GLUCOPHAGE une fois par jour. La dose quotidienne maximale est de 2000 mg en 2 ou 3 prises distinctes. Le traitement des enfants entre 10 et 12 ans est recommandé seulement sur conseils spécifiques de votre médecin, compte-tenu de l’expérience limitée dans ce groupe d’âge.</p>
+<p class=AmmCorpsTexte><u>Chez l’adulte</u>, le traitement commence habituellement par 500 mg ou 850 mg de GLUCOPHAGE deux ou trois fois par jour. La dose quotidienne maximale est de 3000 mg en 3 prises distinctes.</p>
+<p class=AmmCorpsTexte>Si votre fonction rénale est réduite, votre médecin pourra vous prescrire une dose plus faible.</p>
+<p class=AmmCorpsTexte><u>Si vous prenez également de l’insuline</u>, votre médecin vous indiquera la dose de GLUCOPHAGE à prendre.</p>
+<p class=AmmCorpsTexteGras>Surveillance</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Votre médecin contrôlera régulièrement votre taux de sucre dans le sang et adaptera la dose de GLUCOPHAGE que vous prendrez en fonction de votre taux de sucre dans le sang. Veillez à consulter régulièrement votre médecin. Ceci est particulièrement important chez les enfants et chez les adolescents ou si vous êtes âgé(e).</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-align:justify;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Votre médecin contrôlera également au moins une fois par an l’état de fonctionnement de vos reins. Des contrôles plus fréquents pourront être nécessaires si vous êtes âgé(e) ou si vos reins ne fonctionnent pas normalement.</p>
+<p class=AmmCorpsTexteGras>Comment prendre GLUCOPHAGE 1000 mg, comprimé pelliculé sécable</p>
+<p class=AmmCorpsTexte>Prenez GLUCOPHAGE pendant ou après un repas. Ceci permettra d’éviter les effets indésirables sur votre digestion.</p>
+<p class=AmmCorpsTexte>Les comprimés ne doivent pas être écrasés ou mâchés. Avalez chaque comprimé avec un verre d’eau.</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Si vous prenez une dose par jour, prenez-la le matin (au petit-déjeuner).</p>
+<p class=AmmListePuces1><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Si vous prenez séparément deux doses par jour, prenez-en une le matin (au petit-déjeuner) et une le soir (au dîner).</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Si vous prenez séparément trois doses par jour, prenez-en une le matin (au petit-déjeuner), une le midi (au déjeuner) et une le soir (au dîner).</p>
+<p class=AmmCorpsTexte>Si, au bout d’un certain temps, vous avez l’impression que les effets de GLUCOPHAGE sont trop forts ou trop faibles, parlez-en à votre médecin ou à votre pharmacien.</p>
+<p class=AmmCorpsTexteGras>Si vous avez pris plus de GLUCOPHAGE 1000 mg, comprimé pelliculé sécable que vous n’auriez dû :</p>
+<p class=AmmCorpsTexte>Si vous avez pris plus de GLUCOPHAGE que vous n’auriez dû, vous pourriez développer une acidose lactique. Les symptômes de l’acidose lactique sont non spécifiques, comme des vomissements, des maux de ventre (douleurs abdominales) avec crampes musculaires, une sensation de mal-être général avec une fatigue intense et des difficultés à respirer. Parmi les autres symptômes, on peut noter une baisse de la température corporelle et du rythme cardiaque. <span class=AmmCorpsTexteGrasCar>Si vous ressentez l’un de ces symptômes, vous devez consulter immédiatement un médecin car l’acidose lactique peut conduire à un coma. Arrêtez tout de suite de prendre GLUCOPHAGE et contactez immédiatement un médecin ou l’hôpital le plus proche.</span></p>
+<p class=AmmCorpsTexteGras>Si vous oubliez de prendre GLUCOPHAGE 1000 mg, comprimé pelliculé sécable :</p>
+<p class=AmmCorpsTexte><a name="_Toc142279020">Ne prenez pas de dose double pour compenser la dose que vous avez oubliée de prendre. Prenez la dose suivante au moment habituel.</a></p>
+<p class=AmmCorpsTexteGras>Si vous arrêtez de prendre GLUCOPHAGE 1000 mg, comprimé pelliculé sécable :</p>
+<p class=AmmCorpsTexte>Sans objet.</p>
+<p class=AmmCorpsTexte>Si vous avez d’autres questions sur l’utilisation de ce médicament, demandez plus d’informations à votre médecin ou à votre pharmacien.</p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bEffetsIndesirables"><span id='4._QUELS_SONT_LES_EFFETS_INDESIRABLES_EVENTUELS_?'>4. QUELS SONT LES EFFETS INDESIRABLES EVENTUELS ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bEffetsIndesirables"></a>
+        <span id="tooltip-annexe-page-top-Ann3bEffetsIndesirables" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexte><a name="_Toc142279023">GLUCOPHAGE peut provoquer un effet indésirable très rare (peut affecter jusqu’à 1 personne sur 10 000), mais très grave appelé acidose lactique (voir rubrique « Avertissements et précautions »). Si cela arrive, <b>arrêtez de prendre GLUCOPHAGE et contactez immédiatement un médecin ou rendez-vous à l’hôpital le plus proche</b>, car l'acidose lactique peut entraîner un coma.</a></p>
+<p class=AmmCorpsTexte>Comme tous les médicaments, ce médicament peut provoquer des effets indésirables, mais ils ne surviennent pas systématiquement chez tout le monde.</p>
+<p class=AmmCorpsTexte>Les effets indésirables suivants peuvent se produire :</p>
+<p class=AmmCorpsTexteGras>Effets indésirables très fréquents (observés chez plus d’une personne sur 10)</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-align:justify;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Troubles digestifs, tels que nausées, vomissements, diarrhées, maux de ventre (douleurs abdominales) et perte d’appétit. Ces effets indésirables se produisent le plus souvent en début de traitement par GLUCOPHAGE. Répartir les doses dans la journée et prendre GLUCOPHAGE pendant ou juste après le repas peut vous aider. <span class=AmmCorpsTexteGrasCar>Si les symptômes persistent, arrêtez de prendre GLUCOPHAGE et consultez votre médecin.</span></p>
+<p class=AmmCorpsTexteGras>Effets indésirables fréquents (observés chez moins d’une personne sur 10)</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-align:justify;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Perturbation du goût.</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Taux de vitamine B12 dans le sang diminué ou faible (les symptômes peuvent être une fatigue extrême, une langue rouge et douloureuse (glossite), des fourmillements (paresthésie) ou un teint pâle ou jaunâtre). Votre médecin peut prescrire des analyses pour déterminer la cause de vos symptômes car certains peuvent également être dus au diabète ou à d’autres problèmes de santé.</p>
+<p class=AmmCorpsTexteGras style='margin-top:6.0pt'>Effets indésirables très rares (observés chez moins d’une personne sur 10 000)</p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Acidose lactique. Cette complication est très rare mais elle est grave, en particulier si vos reins ne fonctionnent pas correctement. </p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les symptômes de l’acidose lactique sont non spécifiques (voir rubrique « Avertissements et précautions »).</p>
+<p class=AmmListePuces1 style='margin-left:17.85pt;text-align:justify; text-indent:-17.85pt;page-break-after:avoid'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Anomalies des examens biologiques portant sur le foie ou hépatite (inflammation du foie pouvant entraîner une fatigue, une perte d’appétit, une perte de poids, avec ou sans coloration jaune de la peau ou du blanc des yeux). Si vous vous trouvez dans cette situation<b>, </b><span class=AmmCorpsTexteGrasCar><span style='font-weight:normal'>arrêtez de prendre GLUCOPHAGE et consultez votre médecin.</span></span></p>
+<p class=AmmListePuces1 style='text-align:justify'><span style='font-family: Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Réactions cutanées, telles que rougeur de la peau (érythème), démangeaison ou éruption qui démange (urticaire).</p>
+<p class=AmmCorpsTexteGras style='margin-top:6.0pt'>Enfants et adolescents</p>
+<p class=AmmCorpsTexte>Les données limitées chez les enfants et les adolescents ont montré que les événements indésirables étaient de nature et de sévérité similaires à ceux rapportés chez les adultes.</p>
+<p class=AmmAnnexeTitre3>Déclaration des effets secondaires</p>
+<p class=AmmCorpsTexte>Si vous ressentez un quelconque effet indésirable, parlez-en à votre médecin ou votre pharmacien. Ceci s’applique aussi à tout effet indésirable qui ne serait pas mentionné dans cette notice. Vous pouvez également déclarer les effets indésirables directement via le système national de déclaration : Agence nationale de sécurité du médicament et des produits de santé (ANSM) et réseau des Centres Régionaux de Pharmacovigilance - Site internet :<span style='color:red'> </span><a href="https://signalement.social-sante.gouv.fr/">https://signalement.social-sante.gouv.fr/</a>.</p>
+<p class=AmmCorpsTexte>En signalant les effets indésirables, vous contribuez à fournir davantage d’informations sur la sécurité du médicament.</p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bConservation"><span id='5._COMMENT_CONSERVER_GLUCOPHAGE_1000_mg,_comprimé_pelliculé_sécable_?'>5. COMMENT CONSERVER GLUCOPHAGE 1000 mg, comprimé pelliculé sécable ?</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bConservation"></a>
+        <span id="tooltip-annexe-page-top-Ann3bConservation" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class=AmmCorpsTexte><a name="_Toc142279026"></a><a name="_Toc142279024">Tenir ce médicament hors de la vue et de la portée des enfants. Si un enfant est traité avec GLUCOPHAGE, il est conseillé aux parents ou aux soignants de surveiller la prise du médicament.</a></p>
+<p class=AmmCorpsTexte><span lang=FR-BE>N’utilisez pas ce médicament après la date de péremption indiquée sur la boîte ou la plaquette après « EXP ». La date de péremption fait référence au dernier jour de ce mois</span>.</p>
+<p class=AmmCorpsTexte>Pas de précautions particulières de conservation.</p>
+<p class=AmmCorpsTexte><span lang=FR-BE>Ne jetez aucun médicament au tout-à-l’égout <span style='color:black'>ou avec </span>les ordures ménagères. Demandez à votre pharmacien d’éliminer les médicaments que vous n’utilisez plus. Ces mesures contribueront à protéger l’environnement.</span></p>
+    <p class="AmmAnnexeTitre1">
+        <a name="Ann3bEmballage"><span id='6._CONTENU_DE_L_EMBALLAGE_ET_AUTRES_INFORMATIONS'>6. CONTENU DE L’EMBALLAGE ET AUTRES INFORMATIONS</span></a>
+        <a href="#top" class="fr-link fr-icon-arrow-up-fill fr-link--icon-right lien-retour-hautdepage"
+           aria-label="Redirection vers le haut de page"
+           aria-describedby="tooltip-annexe-page-top-Ann3bEmballage"></a>
+        <span id="tooltip-annexe-page-top-Ann3bEmballage" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Redirection vers le haut de page
+        </span>
+    </p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bContenu">Ce que contient GLUCOPHAGE 1000 mg, comprimé pelliculé sécable</a></p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>La substance active est :</p>
+<p class=AmmComposition style='margin-left:17.85pt'>Chlorhydrate de metformine.......................................................................................... 1000 mg</p>
+<p class=AmmComposition style='margin-left:17.85pt'>Correspondant à metformine base................................................................................... 780 mg</p>
+<p class=AmmCorpsTexte align=center style='text-align:center'>Pour un comprimé pelliculé sécable.</p>
+<p class=AmmListePuces1 style='margin-top:0cm;margin-right:0cm;margin-bottom: 6.0pt;margin-left:17.85pt;text-indent:-17.85pt'><span style='font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>         </span></span>Les autres composants sont :</p>
+<p class=AmmCorpsTexte style='margin-left:17.85pt'>Povidone K30, stéarate de magnésium, hypromellose, macrogol 400, macrogol 8000.</p>
+<p class="AmmAnnexeTitre2"><a name="RcpEmballage">Qu’est-ce que GLUCOPHAGE 1000 mg, comprimé pelliculé sécable et contenu de l’emballage extérieur</a></p>
+<p class=AmmCorpsTexte>Ce médicament se présente sous forme de comprimé pelliculé, blanc, ovale, biconvexe, avec une barre de cassure sur les deux faces, l’une étant gravée « 1000 ». Le comprimé peut être divisé en deux demi-doses égales.</p>
+<p class=AmmCorpsTexte>Ce médicament se présente en boîte de 1 (x30), 20, 30, 50, 60, 90, 100, 120, 180 ou 600 comprimés.</p>
+<p class=AmmCorpsTexte>Toutes les présentations peuvent ne pas être commercialisées.</p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bTituAMM">Titulaire de l’autorisation de mise sur le marché</a></p>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'><a name="_Toc142279031">MERCK SANTE S.A.S.</a></p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>37 RUE SAINT ROMAIN</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>69379 LYON CEDEX 08</p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bExploitAMM">Exploitant de l’autorisation de mise sur le marché</a></p>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'>MERCK SERONO S.A.S.</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>37 RUE SAINT ROMAIN</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>69008 LYON</p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bFab">Fabricant</a></p>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'>MERCK SANTE S.A.S.</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>2 RUE DU PRESSOIR VERT</p>
+<p class=AmmCorpsTexte>45400 SEMOY</p>
+<p class=AmmCorpsTexte> </p>
+<p class=AmmCorpsTexte>ou</p>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'>MERCK, S.L.</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>POLIGONO MERCK</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>08100 MOLLET DEL VALLES (BARCELONA)</p>
+<p class=AmmCorpsTexte>ESPAGNE</p>
+<p class=AmmCorpsTexte>ou</p>
+<p class=AmmCorpsTexteGras style='margin-bottom:0cm;margin-bottom:.0001pt'>N. PETSIAVAS S.A</p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'><span lang=EN-US>21 AGION ANARGYRON ST.</span></p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'><span lang=EN-US>KALYFTAKI, KATO KIFISSIA</span></p>
+<p class=AmmCorpsTexte style='margin-bottom:0cm;margin-bottom:.0001pt'>14564 ATHENS</p>
+<p class=AmmCorpsTexte>GRECE</p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bNomsMediEEE">Noms du médicament dans les Etats membres de l'Espace Economique Européen</a></p>
+<p class=AmmCorpsTexteGras>Ce médicament est autorisé dans les Etats membres de l'Espace Economique Européen sous les noms suivants : Conformément à la réglementation en vigueur. </p>
+<p class=AmmCorpsTexte>[À compléter ultérieurement par le titulaire]</p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bContenu">La dernière date à laquelle cette notice a été révisée est :</a></p>
+<p class=AmmCorpsTexte>[à compléter ultérieurement par le titulaire]</p>
+<p class=AmmCorpsTexteGras>< {MM/AAAA}>< {mois AAAA}.></p>
+<p class="AmmAnnexeTitre2"><a name="Ann3bAutres">Autres</a></p>
+<p class=AmmCorpsTexte>Des informations détaillées sur ce médicament sont disponibles sur le site Internet de l’ANSM (France).</p>
+</BODY>
+</HTML>
+    </div>
+  </div>
+</div>
+                </div>
+                          </div>
+          
+                    <div class="fr-grid-row link-haut-page fr-no-print">
+            <div class="fr-col">
+              <p class="aligncenter">
+                <a class="fr-link fr-icon-arrow-up-fill fr-link--icon-left" href="#top">Haut de page</a>
+              </p>
+            </div>
+          </div>
+                  </div>
+      </div>
+    </div>
+  </div>
+        </div>
+      </div>
+    </main>
+    <footer class="fr-footer" role="contentinfo" id="footer-8605">
+  <div class="fr-container">
+    <div class="fr-footer__body">
+      <div class="fr-footer__brand fr-enlarge-link">
+                <a id="footer-operator" href="/"
+           role="link"
+           aria-describedby="tooltip-footer-home"
+           aria-label="Retour à la page d'accueil de la plateforme Base de Données Publique des Médicaments du MINISTÈRE DU TRAVAIL, DE LA SANTÉ, DES SOLIDARITÉS"
+        >
+          <p class="fr-logo" aria-label="Logo du MINISTÈRE DU TRAVAIL, DE LA SANTÉ, DES SOLIDARITÉS">
+            MINISTÈRE
+            <br>DU TRAVAIL, DE LA SANTÉ,
+            <br>DES SOLIDARITÉS
+            <br>ET DES FAMILLES
+          </p>
+        </a>
+        <span id="tooltip-footer-home" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+          Retour à la page d'accueil de la plateforme Base de Données Publique des Médicaments du MINISTÈRE DU TRAVAIL, DE LA SANTÉ, DES SOLIDARITÉS
+        </span>
+      </div>
+      <div class="fr-footer__content">
+        <ul class="fr-footer__content-list">
+          <li class="fr-footer__content-item">
+            <a target="_blank"
+               role="link"
+               rel="noopener external"
+               aria-describedby="tooltip-footer-legifrance"
+               aria-label="Lien de redirection vers la plateforme legifrance.gouv.fr – nouvelle fenêtre"
+               id="footer__content-link-8606"
+               class="fr-footer__content-link"
+               href="https://legifrance.gouv.fr"
+            >legifrance.gouv.fr</a>
+            <span id="tooltip-footer-legifrance" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+              Lien de redirection vers la plateforme legifrance.gouv.fr – nouvelle fenêtre
+            </span>
+          </li>
+          <li class="fr-footer__content-item">
+            <a target="_blank" rel="noopener external"
+               aria-describedby="tooltip-footer-gouvernement"
+               aria-label="Lien de redirection vers la plateforme gouvernement.fr – nouvelle fenêtre"
+               id="footer__content-link-8607"
+               class="fr-footer__content-link" href="https://gouvernement.fr">gouvernement.fr</a>
+            <span id="tooltip-footer-gouvernement" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+              Lien de redirection vers la plateforme gouvernement.fr – nouvelle fenêtre
+            </span>
+          </li>
+          <li class="fr-footer__content-item">
+            <a target="_blank" rel="noopener external"
+               role="link"
+               aria-describedby="tooltip-footer-service-public"
+               aria-label="Lien de redirection vers la plateforme service-public.fr – nouvelle fenêtre"
+               id="footer__content-link-8608"
+               class="fr-footer__content-link" href="https://service-public.fr">service-public.fr</a>
+            <span id="tooltip-footer-service-public" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+              Lien de redirection vers la plateforme service-public – nouvelle fenêtre
+            </span>
+          </li>
+          <li class="fr-footer__content-item">
+            <a target="_blank" rel="noopener external"
+               role="link"
+               aria-describedby="tooltip-footer-data-gouv"
+               aria-label="Lien de redirection vers la plateforme data.gouv.fr – nouvelle fenêtre"
+               id="footer__content-link-8609" class="fr-footer__content-link"
+               href="https://data.gouv.fr">data.gouv.fr</a>
+            <span id="tooltip-footer-data-gouv" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+              Lien de redirection vers la plateforme data.gouv.fr – nouvelle fenêtre
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="fr-footer__partners">
+      <p>Nos partenaires</p>
+      <div class="fr-footer__partners-logos">
+        <div class="fr-footer__partners-sub">
+          <ul aria-labelledby="navigation-footer-parteners">
+            <li>
+              <a class="fr-footer__partners-link" href="https://ansm.sante.fr/"
+                 role="link" target="_blank" rel="noopener external"
+                 aria-label="Lien de redirection vers la plateforme de l'Agence nationale de sécurité du médicament et des produits de santé (ANSM)- nouvelle fenêtre"
+                 aria-describedby="tooltip-footer-partener-ansm"
+              >
+                <img src="/build/dsfr/images_site/logo/ANSM_logo.svg"
+                     id="navigation-footer-parteners-logo-ansm"
+                     class="fr-footer__partners__logo-size fr-responsive-img"
+                     alt="Logo de l'Agence Nationale de Sécurité du Médicament et des Produits de Santé (ANSM)"
+                     aria-label="Lien de redirection vers le site internet de l'Agence Nationale de Sécurité du Médicament et des Produits de Santé - ansm.sante.fr"
+                     role="img" aria-hidden="true"
+                     style="box-shadow: none !important;  width: 160px !important; height: 90px !important;"
+                />
+              </a>
+              <span id="tooltip-footer-ansm" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+                Lien de redirection vers la plateforme de l'Agence nationale de sécurité du médicament et des produits de santé (ANSM)- nouvelle fenêtre
+              </span>
+            </li>
+            <li>
+              <a class="fr-footer__partners-link" href="https://www.has-sante.fr/"
+                 role="link" target="_blank" rel="noopener external"
+                 aria-label="Lien de redirection vers la plateforme de la Haute Autorité de santé (HAS)- nouvelle fenêtre"
+                 aria-describedby="tooltip-footer-has"
+              >
+                <img
+                  src="/build/dsfr/images_site/logo/Haute_Autorite_de_Sante_Logo.svg"
+                  id="navigation-footer-parteners-logo-haute-autorite-de-sante"
+                  class="fr-footer__partners__logo-size"
+                  alt="Logo Haute Autorité de Santé"
+                  aria-label="Lien de redirection vers le site internet d'Haute Autorité de Sante - has-sante.fr"
+                  aria-hidden="true"
+                  style="box-shadow: none !important;  width: 160px !important; height: 90px !important;"
+                />
+              </a>
+              <span id="tooltip-footer-has" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+                Lien de redirection vers la plateforme de la Haute Autorité de santé (HAS)- nouvelle fenêtre
+              </span>
+            </li>
+            <li>
+              <a class="fr-footer__partners-link" href="https://www.ameli.fr/"
+                 role="link" target="_blank" rel="noopener external"
+                 aria-label="Lien de redirection vers la plateforme de l'Assurance Maladie (AMELI)- nouvelle fenêtre"
+                 aria-describedby="tooltip-footer-ameli"
+              >
+                <img src="/build/dsfr/images_site/logo/assurance-maladie-logo.svg"
+                     id="navigation-footer-parteners-logo-assurance-maladie"
+                     class="fr-footer__partners__logo-size fr-responsive-img"
+                     alt="Logo de l'assurance Maladie"
+                     aria-label="Lien de redirection vers le site internet d'Assurance Maladie - ameli.fr"
+                     role="img" aria-hidden="true"
+                     style="box-shadow: none !important;  width: 160px !important; height: 90px !important;"
+                />
+              </a>
+              <span id="tooltip-footer-ameli" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+                Lien de redirection vers la plateforme de l'Assurance Maladie (AMELI)- nouvelle fenêtre
+              </span>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fr-footer__bottom">
+      <ul class="fr-footer__bottom-list" aria-labelledby="navigation-footer-bottom-link">
+        <li class="fr-footer__bottom-item">
+          <a class="fr-footer__bottom-link" id="navigation-footer-bottom-link-Accessibilite"
+             role="link"
+             aria-label="Lien de redirection vers la page Accessibilité"
+             aria-describedby="tooltip-footer-accessibility-link"
+             href="/accessibilite">Accessibilité : partiellement conforme</a>
+          <span id="tooltip-footer-accessibility-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Lien de redirection vers la page Accessibilité
+          </span>
+        </li>
+        <li class="fr-footer__bottom-item">
+          <a class="fr-footer__bottom-link" id="navigation-footer-bottom-link-mentions-legales"
+             href="/mentions-legales"
+             role="link"
+             aria-label="Lien de redirection vers la page des Mentions Légales"
+             aria-describedby="tooltip-footer-mentions-legales-link"
+          >Mentions légales</a>
+          <span id="tooltip-footer-mentions-legales-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Lien de redirection vers la page des Mentions Légales
+          </span>
+        </li>
+        <li class="fr-footer__bottom-item">
+          <a class="fr-footer__bottom-link" id="navigation-footer-bottom-link-donnee-personnelles"
+             href="/donnees-personnelles"
+             role="link"
+             aria-label="Lien de redirection vers la page des Données personnelles"
+             aria-describedby="tooltip-footer-donnee-personnelles-link"
+          >Données personnelles</a>
+          <span id="tooltip-footer-donnee-personnelles-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Lien de redirection vers la page des Données personnelles
+          </span>
+        </li>
+        <li class="fr-footer__bottom-item">
+          <a class="fr-footer__bottom-link" id="navigation-footer-bottom-link-plan-du-site"
+             href="/plan"
+             role="link"
+             aria-label="Lien de redirection vers la page Plan du site"
+             aria-describedby="tooltip-footer-plan-du-site-link"
+          >Plan du site</a>
+          <span id="tooltip-footer-plan-du-site-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Lien de redirection vers la page Plan du site
+          </span>
+        </li>
+        <li class="fr-footer__bottom-item">
+          <a class="fr-footer__bottom-link fr-icon-theme-fill" id="navigation-footer-bottom-link-parametres-affichage" href="#"
+             aria-controls="fr-theme-modal"
+             data-fr-opened="false"
+             style="z-index: 1600"
+             aria-label="Paramètres d'affichage"
+             aria-describedby="tooltip-footer-parametres-affichage-link"
+             id="button-8615">Paramètres d&#039;affichage</a>
+          <span id="tooltip-footer-parametres-affichage-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Paramètres d'affichage
+          </span>
+        </li>
+      </ul>
+      <div class="fr-footer__bottom-copy">
+        <p>
+          Sauf mention contraire, tous les contenus de ce site sont sous <a
+            href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" role="link" target="_blank"
+            rel="noopener external"
+            aria-describedby="tooltip-footer-licence-link"
+            aria-label="Lien de redirection vers les mentions de la licence Etalab - nouvelle fenêtre"
+          >licence etalab-2.0</a>
+          <span id="tooltip-footer-licence-link" class="fr-tooltip fr-placement" role="tooltip" aria-hidden="true">
+            Lien de redirection vers les mentions de la licence Etalab - nouvelle fenêtre
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+  </div>
+</div>
+<dialog id="fr-theme-modal" class="fr-modal" aria-labelledby="fr-theme-modal-title">
+  <div class="fr-container fr-container--fluid fr-container-md">
+    <div class="fr-grid-row fr-grid-row--center">
+      <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+        <div class="fr-modal__body">
+          <div class="fr-modal__header">
+            <button class="fr-btn--close fr-btn" aria-controls="fr-theme-modal">
+              Fermer
+            </button>
+          </div>
+          <div class="fr-modal__content">
+            <h1 id="fr-theme-modal-title" class="fr-modal__title">
+              Paramètres d’affichage
+            </h1>
+            <div id="fr-display" class="fr-display">
+              <fieldset class="fr-fieldset" id="display-fieldset">
+                <legend class="fr-fieldset__legend--regular fr-fieldset__legend" id="display-fieldset-legend">
+                  Choisissez un thème pour personnaliser l’apparence du site.
+                </legend>
+                <div class="fr-fieldset__element">
+                  <div class="fr-radio-group fr-radio-rich">
+                    <input value="light" type="radio" id="fr-radios-theme-light" name="fr-radios-theme" tabindex="1">
+                    <label class="fr-label" for="fr-radios-theme-light">
+                      Thème clair
+                    </label>
+                    <div class="fr-radio-rich__pictogram">
+                      <svg aria-hidden="true" class="fr-artwork fr-svg-modal" viewBox="0 0 80 80">
+                        <use class="fr-artwork-decorative"
+                             href="/build/dsfr/artwork/pictograms/environment/sun.svg#artwork-decorative"></use>
+                        <use class="fr-artwork-minor"
+                             href="/build/dsfr/artwork/pictograms/environment/sun.svg#artwork-minor"></use>
+                        <use class="fr-artwork-major"
+                             href="/build/dsfr/artwork/pictograms/environment/sun.svg#artwork-major"></use>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="fr-fieldset__element">
+                  <div class="fr-radio-group fr-radio-rich">
+                    <input value="dark" type="radio" id="fr-radios-theme-dark" name="fr-radios-theme">
+                    <label class="fr-label" for="fr-radios-theme-dark">
+                      Thème sombre
+                    </label>
+                    <div class="fr-radio-rich__pictogram">
+                      <svg aria-hidden="true" class="fr-artwork fr-svg-modal" viewBox="0 0 80 80">
+                        <use class="fr-artwork-decorative"
+                             href="/build/dsfr/artwork/pictograms/environment/moon.svg#artwork-decorative"></use>
+                        <use class="fr-artwork-minor"
+                             href="/build/dsfr/artwork/pictograms/environment/moon.svg#artwork-minor"></use>
+                        <use class="fr-artwork-major"
+                             href="/build/dsfr/artwork/pictograms/environment/moon.svg#artwork-major"></use>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="fr-fieldset__element">
+                  <div class="fr-radio-group fr-radio-rich">
+                    <input value="system" type="radio" id="fr-radios-theme-system" name="fr-radios-theme">
+                    <label class="fr-label" for="fr-radios-theme-system">
+                      Système
+                      <span
+                        class="fr-hint-text">Utilise les paramètres système</span>
+                    </label>
+                    <div class="fr-radio-rich__pictogram">
+                      <svg aria-hidden="true" class="fr-artwork fr-svg-modal" viewBox="0 0 80 80">
+                        <use class="fr-artwork-decorative"
+                             href="/build/dsfr/artwork/pictograms/system/system.svg#artwork-decorative"></use>
+                        <use class="fr-artwork-minor"
+                             href="/build/dsfr/artwork/pictograms/system/system.svg#artwork-minor"></use>
+                        <use class="fr-artwork-major"
+                             href="/build/dsfr/artwork/pictograms/system/system.svg#artwork-major"></use>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+  
+          <dialog aria-labelledby="fr-modal-tag--title" id="fr-modal-tag-remboursable" class="fr-modal">
+    <div class="fr-container fr-container--fluid fr-container-sm">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button class="fr-btn--close fr-btn" aria-controls="fr-modal-tag-remboursable">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="fr-modal-tag--title" class="fr-modal__title">Remboursable</h1>
+              <p id="fr-modal-tag--content">Cela signifie que le médicament peut être pris en charge par les organismes d&#039;Assurance Maladie, s&#039;il est prescrit dans le cadre d&#039;une indication remboursable.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+        <dialog aria-labelledby="fr-modal-tag--title" id="fr-modal-tag-ordonnance" class="fr-modal">
+    <div class="fr-container fr-container--fluid fr-container-sm">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button class="fr-btn--close fr-btn" aria-controls="fr-modal-tag-ordonnance">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="fr-modal-tag--title" class="fr-modal__title">Sur ordonnance uniquement</h1>
+              <p id="fr-modal-tag--content">Cela signifie que le médicament est délivré uniquement sur ordonnance, et doit donc être prescrit par un professionnel de santé (médecin, sage-femme, dentiste).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+        <dialog aria-labelledby="fr-modal-tag--title" id="fr-modal-tag-hospitalier" class="fr-modal">
+    <div class="fr-container fr-container--fluid fr-container-sm">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button class="fr-btn--close fr-btn" aria-controls="fr-modal-tag-hospitalier">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="fr-modal-tag--title" class="fr-modal__title">Usage hospitalier</h1>
+              <p id="fr-modal-tag--content">Cela signifie que le médicament est réservé à l&#039;usage hospitalier et n&#039;est donc pas disponible dans les pharmacies de ville.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+        <dialog aria-labelledby="fr-modal-tag--title" id="fr-modal-tag-generique" class="fr-modal">
+    <div class="fr-container fr-container--fluid fr-container-sm">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-4">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button class="fr-btn--close fr-btn" aria-controls="fr-modal-tag-generique">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="fr-modal-tag--title" class="fr-modal__title">Générique</h1>
+              <p id="fr-modal-tag--content">Cela signifie que le médicament fait partie d&#039;un groupe générique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  </body>
+</html>
