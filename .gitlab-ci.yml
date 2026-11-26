@@ -1,8 +1,8 @@
 # CI PharmaSignal
 # Sprint 1 : les tests d'intégration tournent contre un vrai PostgreSQL (service GitLab).
-# Les étapes build (images Docker) et deploy seront ajoutées au sprint 5.
+# Sprint 5 : construction de l'image de l'application, publiée dans le registre GitLab sur la branche main.
 
-stages: [lint, test]
+stages: [lint, test, build]
 
 default:
   image: python:3.11-slim
@@ -12,7 +12,7 @@ default:
 lint:
   stage: lint
   script:
-    - ruff check src tests
+    - ruff check src tests dashboard
 
 tests:
   stage: test
@@ -31,3 +31,26 @@ tests:
     when: always
     reports:
       junit: report.xml
+
+build_image:
+  stage: build
+  image: docker:27
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    IMAGE: $CI_REGISTRY_IMAGE/app
+  before_script: []          # pas de pip ici : on construit seulement l'image
+  script:
+    - docker build -f docker/app.Dockerfile -t "$IMAGE:$CI_COMMIT_SHORT_SHA" .
+    # Test de fumée : l'image démarre et l'API se charge
+    - docker run --rm "$IMAGE:$CI_COMMIT_SHORT_SHA" python -c "import pharmasignal.api.main"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+        docker tag "$IMAGE:$CI_COMMIT_SHORT_SHA" "$IMAGE:latest"
+        docker push "$IMAGE:$CI_COMMIT_SHORT_SHA"
+        docker push "$IMAGE:latest"
+      fi

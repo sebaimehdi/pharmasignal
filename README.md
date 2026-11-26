@@ -141,3 +141,24 @@ python -m pharmasignal.pipeline signaux      # toute la chaîne ci-dessous
 | Assistant | `python -m pharmasignal.ia.rag "votre question"` | Réponse de Mistral 7B, sourcée par les RCP |
 
 Vue finale : `gold.signals_qualifies` (priorité 1 = effet non retrouvé dans le RCP).
+
+## Sprint 5 — API, tableau de bord et supervision
+
+| Service | Adresse | Rôle |
+|---|---|---|
+| API FastAPI | http://localhost:8000/docs | `/signals`, `/molecules`, `/stats`, `/ask`, `/ask/stream`, `/health`, `/metrics` |
+| Dashboard Streamlit | http://localhost:8501 | Vue d'ensemble, signaux à examiner (avec preuve RCP), assistant |
+| Prometheus | http://localhost:9090 | Collecte des métriques de l'API + règles d'alerte |
+| Grafana | http://localhost:3000 | Tableau « PharmaSignal — API » (utilisateur `admin`, mot de passe `GRAFANA_PASSWORD`) |
+
+```bash
+docker compose up -d --build api dashboard prometheus grafana
+# ou en local, sans Docker :
+pip install -e ".[api,dashboard]"
+uvicorn pharmasignal.api.main:app --port 8000
+streamlit run dashboard/app.py
+```
+
+Choix : le dashboard ne lit jamais la base, il passe par l'API (une seule porte d'entrée,
+supervisée). Requêtes SQL paramétrées (pas d'injection), conteneur non root, `.env` exclu
+de l'image (`.dockerignore`). La CI construit l'image, la teste et la publie dans le registre GitLab.

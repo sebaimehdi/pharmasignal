@@ -1,0 +1,23 @@
+# Règles d'alerte (visibles dans Prometheus > Alerts)
+groups:
+  - name: pharmasignal
+    rules:
+      - alert: APIIndisponible
+        expr: up{job="pharmasignal-api"} == 0
+        for: 1m
+        labels: {severite: critique}
+        annotations:
+          resume: "L'API PharmaSignal ne répond plus depuis 1 minute"
+      - alert: ErreursServeur
+        expr: sum(rate(pharmasignal_http_requests_total{status=~"5.."}[5m])) > 0.1
+        for: 5m
+        labels: {severite: haute}
+        annotations:
+          resume: "Plus de 0,1 erreur 5xx par seconde (base ou assistant indisponible ?)"
+      - alert: SignauxLents
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(pharmasignal_http_request_duration_seconds_bucket{route="/signals"}[5m]))) > 1
+        for: 10m
+        labels: {severite: moyenne}
+        annotations:
+          resume: "95 % des requêtes /signals dépassent 1 s"
