@@ -30,6 +30,10 @@ class Settings:
     minio_user: str
     minio_password: str
     minio_bucket: str
+    qdrant_url: str = "http://localhost:6333"
+    ollama_url: str = "http://localhost:11434"
+    llm_model: str = "mistral"
+    embedding_model: str = "bge-m3"
 
 
 def load_settings(config_path: Path | None = None) -> Settings:
@@ -46,4 +50,8 @@ def load_settings(config_path: Path | None = None) -> Settings:
         minio_user=os.getenv("MINIO_ROOT_USER", "minioadmin"),
         minio_password=os.getenv("MINIO_ROOT_PASSWORD", ""),
         minio_bucket=os.getenv("MINIO_BUCKET", "pharmasignal-lake"),
+        qdrant_url=os.getenv("QDRANT_URL", "http://localhost:6333"),
+        ollama_url=os.getenv("OLLAMA_URL", "http://localhost:11434"),
+        llm_model=os.getenv("LLM_MODEL", "mistral"),
+        embedding_model=os.getenv("EMBEDDING_MODEL", "bge-m3"),
     )

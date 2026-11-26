@@ -101,6 +101,25 @@ class OpenFDAClient:
     def total(self, search: str) -> int:
         return self.get(search, limit=1, skip=0)["meta"]["results"]["total"]
 
+    def count(self, search: str | None, field: str, limit: int = 1000) -> list[dict]:
+        """Comptage agrégé côté openFDA (paramètre `count`) : [{"term": ..., "count": ...}, ...]."""
+        params = {"count": field, "limit": limit}
+        if search:
+            params["search"] = search
+        if self.api_key:
+            params["api_key"] = self.api_key
+        for attempt in range(1, self.max_retries + 1):
+            resp = self.session.get(self.base_url, params=params, timeout=60)
+            if resp.status_code == 404:
+                return []
+            if resp.status_code in (429, 500, 502, 503, 504):
+                time.sleep(2 ** attempt)
+                continue
+            resp.raise_for_status()
+            time.sleep(self.pause_s)
+            return resp.json().get("results", [])
+        raise RuntimeError(f"Échec du comptage après {self.max_retries} tentatives : {search}")
+
 
 def fetch_window(client: OpenFDAClient, generic_name: str, window: Window) -> Iterator[list[dict]]:
     """Renvoie les pages de résultats d'une fenêtre, en la redécoupant si elle dépasse MAX_SKIP."""
@@ -123,11 +142,19 @@ def fetch_window(client: OpenFDAClient, generic_name: str, window: Window) -> It
 
 def ingest_molecule(client: OpenFDAClient, lake: Lake, generic_name: str,
                     start: date, end: date, window_days: int = 31,
-                    on_written: Callable[[str, int], None] | None = None) -> int:
+                    on_written: Callable[[str, int], None] | None = None,
+                    refresh_since: date | None = None) -> int:
+    """Ingère une molécule mois par mois.
+
+    Un mois déjà présent dans le data lake n'est pas retéléchargé (idempotence), SAUF s'il se
+    termine après `refresh_since` : le mois en cours se remplit jour après jour, il faut donc
+    le rafraîchir à chaque exécution quotidienne.
+    """
     written = 0
     for window in month_windows(start, end, window_days):
         key = object_key(generic_name, window)
-        if lake.exists(key):
+        is_recent = refresh_since is not None and window.end >= refresh_since
+        if lake.exists(key) and not is_recent:
             log.info("Déjà ingéré : %s", key)
             continue
         records = [rec for page in fetch_window(client, generic_name, window) for rec in page]
@@ -145,18 +172,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ingestion openFDA FAERS -> bronze")
     parser.add_argument("--molecule", help="Une seule molécule (nom FAERS)")
     parser.add_argument("--local", help="Écrire dans un dossier local au lieu de MinIO")
+    parser.add_argument("--refresh-days", type=int, default=0,
+                        help="Retélécharger les mois qui se terminent dans les N derniers jours")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    from datetime import timedelta
 
     s = load_settings()
     lake: Lake = LocalLake(args.local) if args.local else MinioLake(
         s.minio_endpoint, s.minio_user, s.minio_password, s.minio_bucket)
     client = OpenFDAClient(api_key=s.openfda_api_key, base_url=s.sources["openfda"]["base_url"])
+    refresh_since = date.today() - timedelta(days=args.refresh_days) if args.refresh_days else None
     molecules = [m for m in s.molecules if not args.molecule or m.faers_name == args.molecule.upper()]
 
     for m in molecules:
         n = ingest_molecule(client, lake, m.faers_name, s.period_start, s.period_end,
-                            s.sources["openfda"]["window_days"])
+                            s.sources["openfda"]["window_days"], refresh_since=refresh_since)
         log.info("Terminé %s : %d déclarations", m.faers_name, n)
 
 

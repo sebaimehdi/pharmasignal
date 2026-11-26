@@ -78,3 +78,14 @@ def test_ingest_molecule_writes_and_is_idempotent(tmp_path):
     path = tmp_path / object_key("METFORMIN", Window(date(2024, 1, 1), date(2024, 1, 31)))
     lines = gzip.decompress(path.read_bytes()).decode().splitlines()
     assert [json.loads(line)["safetyreportid"] for line in lines] == ["0", "1", "2"]
+
+
+def test_recent_months_are_refreshed(tmp_path):
+    """Les mois passés ne sont pas retéléchargés ; le mois en cours (récent) l'est à chaque exécution."""
+    lake = LocalLake(tmp_path)
+    client = FakeClient(lambda s: 2)
+    ingest_molecule(client, lake, "M", date(2026, 9, 1), date(2026, 11, 30))
+    calls_before = len(client.calls)
+    ingest_molecule(client, lake, "M", date(2026, 9, 1), date(2026, 11, 30), refresh_since=date(2026, 11, 1))
+    refreshed = {s for s, _, _ in client.calls[calls_before:]}
+    assert refreshed == {build_search("M", Window(date(2026, 11, 1), date(2026, 11, 30)))}

@@ -33,7 +33,7 @@ class Session:
 @pytest.fixture
 def conn():
     with connect(DSN) as c:
-        c.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref CASCADE")
+        c.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref, ia CASCADE")
         migrate(c)
         c.execute("INSERT INTO ref.portfolio VALUES "
                   "('METFORMIN','METFORMINE','x'), ('SEMAGLUTIDE','SEMAGLUTIDE','x')")

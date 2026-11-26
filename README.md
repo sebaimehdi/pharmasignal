@@ -105,3 +105,39 @@ src/pharmasignal/load/       chargement bronze -> PostgreSQL
 sql/migrations/              schéma PostgreSQL versionné
 tests/                       tests unitaires
 ```
+
+
+## Sprint 2B — orchestration Airflow
+
+```bash
+docker compose up -d --build airflow    # 1re fois : construit l'image (5-10 min)
+```
+
+Interface : http://localhost:8080 (pas de connexion en local).
+
+| DAG | Planification | Chaîne |
+|---|---|---|
+| `pharmasignal_quotidien` | chaque nuit à 2 h | FAERS (1 tâche par molécule, 2 en parallèle) -> PostgreSQL -> dbt -> contrôle qualité |
+| `pharmasignal_referentiels` | dimanche à 4 h | BDPM -> PostgreSQL -> RCP -> dbt -> contrôle qualité |
+
+- Réessais : 2 par tâche (10 min puis 20 min). Jamais deux exécutions simultanées d'un même DAG.
+- Le mois en cours est retéléchargé à chaque exécution ; le chargeur recharge tout fichier modifié (ETag).
+- Sans Airflow : `python -m pharmasignal.pipeline quotidien` (ou `referentiels`).
+
+
+## Sprints 3 + 4 — détection des signaux et IA
+
+```bash
+python -m pharmasignal.pipeline signaux      # toute la chaîne ci-dessous
+```
+
+| Étape | Commande | Rôle |
+|---|---|---|
+| Comptages | `python -m pharmasignal.signals.openfda_counts` | Comptages openFDA : fond FAERS + 12 molécules |
+| Signaux | `python -m pharmasignal.transform` | `gold.signals` : PRR, ROR + IC 95 %, χ², critère d'Evans |
+| Indexation | `python -m pharmasignal.ia.index_rcp` | RCP -> BGE-M3 -> Qdrant (`rcp_lignes`, `rcp_passages`) |
+| Qualification | `python -m pharmasignal.ia.qualify` | Signal comparé au RCP : connu / à vérifier / non retrouvé |
+| Évaluation | `python -m pharmasignal.ia.evaluate --generation 3` | Rappel, faux « connu », hit@3, temps de réponse -> `eval/resultats.json` |
+| Assistant | `python -m pharmasignal.ia.rag "votre question"` | Réponse de Mistral 7B, sourcée par les RCP |
+
+Vue finale : `gold.signals_qualifies` (priorité 1 = effet non retrouvé dans le RCP).

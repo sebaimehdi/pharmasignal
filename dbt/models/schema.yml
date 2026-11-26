@@ -82,3 +82,24 @@ models:
     columns:
       - name: faers_name
         tests: [unique, not_null]
+
+  - name: signals
+    description: Indicateurs de disproportionnalité (PRR, ROR, chi2) par couple molécule-effet
+    tests:
+      - dbt_utils_unique_combination:
+          arguments:
+            columns: [faers_name, reaction_pt]
+    columns:
+      - name: prr
+        tests: [not_null]
+      - name: est_signal
+        tests: [not_null]
+
+  - name: signals_qualifies
+    description: Signaux (critère d'Evans) qualifiés par le RCP, avec une priorité d'examen
+    columns:
+      - name: statut_rcp
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['connu', 'a_verifier', 'non_retrouve', 'non_qualifie']

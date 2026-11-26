@@ -1,0 +1,56 @@
+# Jeu d'évaluation de l'IA PharmaSignal
+#
+# 1. effets_connus : effets (terme MedDRA, en anglais comme dans FAERS) DÉCRITS dans le RCP
+#    de la molécule -> l'outil doit répondre « connu ».
+# 2. effets_absents : effets NON décrits dans le RCP de la molécule (contrôles négatifs)
+#    -> l'outil ne doit PAS répondre « connu ».
+# 3. questions : questions types de pharmacologue ; un des mots attendus doit figurer dans
+#    les 3 passages renvoyés par la recherche (taux de réussite « hit@3 »).
+
+effets_connus:
+  - [METFORMIN, lactic acidosis]
+  - [METFORMIN, nausea]
+  - [METFORMIN, vitamin b12 deficiency]
+  - [SEMAGLUTIDE, nausea]
+  - [SEMAGLUTIDE, pancreatitis]
+  - [SEMAGLUTIDE, cholelithiasis]
+  - [APIXABAN, haemorrhage]
+  - [APIXABAN, epistaxis]
+  - [RIVAROXABAN, haemorrhage]
+  - [RIVAROXABAN, epistaxis]
+  - [ATORVASTATIN, myalgia]
+  - [ATORVASTATIN, rhabdomyolysis]
+  - [ISOTRETINOIN, dry skin]
+  - [ISOTRETINOIN, depression]
+  - [MONTELUKAST, nightmare]
+  - [SERTRALINE, nausea]
+  - [SERTRALINE, insomnia]
+  - [AMOXICILLIN, rash]
+  - [AMOXICILLIN, diarrhoea]
+  - [IBUPROFEN, dyspepsia]
+  - [LEVOTHYROXINE, tachycardia]
+  - [ACETAMINOPHEN, hypersensitivity]
+
+effets_absents:
+  - [APIXABAN, lactic acidosis]
+  - [SEMAGLUTIDE, lactic acidosis]
+  - [SERTRALINE, lactic acidosis]
+  - [ISOTRETINOIN, lactic acidosis]
+  - [MONTELUKAST, haemorrhage]
+  - [LEVOTHYROXINE, pancreatitis]
+  - [AMOXICILLIN, cholelithiasis]
+  - [METFORMIN, nightmare]
+
+questions:
+  - {question: "La metformine peut-elle provoquer une acidose lactique ?", attendu: [acidose]}
+  - {question: "Quels sont les risques hémorragiques de l'apixaban ?", attendu: [hemorrag, saign]}
+  - {question: "L'isotrétinoïne est-elle contre-indiquée pendant la grossesse ?", attendu: [grossesse]}
+  - {question: "Quels effets neuropsychiatriques sont décrits avec le montélukast ?", attendu: [neuropsych, cauchemar, reve, agressiv]}
+  - {question: "Le sémaglutide expose-t-il à un risque de pancréatite ?", attendu: [pancreatite]}
+  - {question: "Quels effets musculaires peut provoquer l'atorvastatine ?", attendu: [musculaire, myopathie, rhabdomyolyse, myalgie]}
+  - {question: "Le paracétamol est-il toxique pour le foie en cas de surdosage ?", attendu: [hepat, foie]}
+  - {question: "Quelles réactions allergiques sont décrites avec l'amoxicilline ?", attendu: [hypersensibilite, allerg, anaphyla]}
+  - {question: "La sertraline peut-elle provoquer un syndrome sérotoninergique ?", attendu: [serotonin]}
+  - {question: "Que se passe-t-il en cas de surdosage en lévothyroxine ?", attendu: [surdosage, hyperthyro]}
+  - {question: "Quels sont les effets digestifs de l'ibuprofène ?", attendu: [gastro, digest, ulcere]}
+  - {question: "Le rivaroxaban augmente-t-il le risque de saignement ?", attendu: [hemorrag, saign]}

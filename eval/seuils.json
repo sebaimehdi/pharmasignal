@@ -1,0 +1,6 @@
+{
+  "connu": 0.689,
+  "a_verifier": 0.589,
+  "modele": "bge-m3",
+  "source": "eval/jeu_evaluation.yaml (max des contrôles négatifs + 0,005)"
+}

@@ -10,6 +10,7 @@ Usage :
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 
@@ -22,7 +23,8 @@ DBT_DIR = ROOT / "dbt"
 
 def dbt(*args: str) -> int:
     load_dotenv(ROOT / ".env")
-    cmd = ["dbt", *args, "--project-dir", str(DBT_DIR), "--profiles-dir", str(DBT_DIR)]
+    # Dans le conteneur Airflow, dbt est installé dans un environnement séparé (DBT_BIN)
+    cmd = [os.getenv("DBT_BIN", "dbt"), *args, "--project-dir", str(DBT_DIR), "--profiles-dir", str(DBT_DIR)]
     return subprocess.call(cmd)
 
 

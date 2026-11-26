@@ -9,10 +9,16 @@ sources:
       - name: bdpm_specialites
       - name: bdpm_compositions
       - name: rcp_documents
+      - name: openfda_counts
+        description: Comptages agrégés de l'API openFDA (détection des signaux)
   - name: ref
     tables:
       - name: portfolio
         description: Molécules surveillées (config/portfolio.yaml)
+  - name: ia
+    description: Résultats écrits par les modules d'IA Python
+    tables:
+      - name: signal_rcp_check
   - name: silver_sql
     description: Objets créés par les migrations SQL (sprint 1)
     schema: silver

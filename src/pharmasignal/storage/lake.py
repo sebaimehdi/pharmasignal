@@ -19,6 +19,7 @@ class Lake(Protocol):
     def exists(self, key: str) -> bool: ...
     def list_keys(self, prefix: str) -> list[str]: ...
     def get_bytes(self, key: str) -> bytes: ...
+    def etag(self, key: str) -> str: ...
 
 
 def read_jsonl_gz(data: bytes) -> list[dict]:
@@ -55,6 +56,12 @@ class LocalLake:
     def get_bytes(self, key: str) -> bytes:
         return (self.root / key).read_bytes()
 
+    def etag(self, key: str) -> str:
+        """Empreinte du contenu (même rôle que l'ETag de MinIO / S3)."""
+        import hashlib
+
+        return hashlib.md5((self.root / key).read_bytes()).hexdigest()
+
 
 class MinioLake:
     def __init__(self, endpoint: str, user: str, password: str, bucket: str, secure: bool = False):
@@ -81,6 +88,10 @@ class MinioLake:
     def list_keys(self, prefix: str) -> list[str]:
         objs = self.client.list_objects(self.bucket, prefix=prefix, recursive=True)
         return sorted(o.object_name for o in objs)
+
+    def etag(self, key: str) -> str:
+        """ETag S3 : change dès que le contenu de l'objet change (lecture des métadonnées seulement)."""
+        return self.client.stat_object(self.bucket, key).etag
 
     def get_bytes(self, key: str) -> bytes:
         resp = self.client.get_object(self.bucket, key)

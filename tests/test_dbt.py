@@ -60,7 +60,7 @@ REPORTS = [
 @pytest.fixture
 def built(tmp_path):
     with connect(DSN) as conn:
-        conn.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref CASCADE")
+        conn.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref, ia CASCADE")
         migrate(conn)
         conn.execute("INSERT INTO ref.portfolio VALUES ('METFORMIN','METFORMINE','x'),"
                      "('ATORVASTATIN','ATORVASTATINE','x'), ('IBUPROFEN','IBUPROFENE','x')")
@@ -68,6 +68,21 @@ def built(tmp_path):
         lake.put_bytes("bronze/openfda/generic_name=METFORMIN/year=2023/month=01/x.jsonl.gz",
                        to_jsonl_gz(REPORTS))
         load_faers(conn, lake)
+        # Comptages openFDA (cf. test_signals_match_hand_computation)
+        rows = [("ALL", "__total__", 100000), ("ALL", "lactic acidosis", 500), ("ALL", "nausea", 20000),
+                ("METFORMIN", "__total__", 2000), ("METFORMIN", "lactic acidosis", 60),
+                ("METFORMIN", "nausea", 400), ("METFORMIN", "rare effect", 2), ("ALL", "rare effect", 10)]
+        with conn.cursor() as cur:
+            cur.executemany("INSERT INTO bronze.openfda_counts (scope, reaction_pt, n, period_start, "
+                            "period_end) VALUES (%s, %s, %s, '2021-01-01', '2025-12-31')", rows)
+        conn.execute("INSERT INTO ia.signal_rcp_check (faers_name, reaction_pt, statut, similarite, modele) "
+                     "VALUES ('METFORMIN', 'lactic acidosis', 'connu', 0.91, 'test')")
+        # Un RCP de référence pour la metformine (rubriques 4.8 et 4.4)
+        conn.execute("INSERT INTO bronze.rcp_documents (cis, faers_name, source, url, object_key, nb_sections, "
+                     "has_4_8) VALUES ('61052830', 'METFORMIN', 'bdpm', 'https://bdpm/61052830', 'k', 2, true)")
+        conn.execute("INSERT INTO silver.rcp_sections VALUES "
+                     "('61052830', '4.8', 'Effets indésirables', 'Très rare :\n• Acidose lactique (voir 4.4)', 40),"
+                     "('61052830', '4.4', 'Mises en garde', 'Acidose lactique : complication grave.', 38)")
 
         u = urlparse(DSN)
         env = {**os.environ, "POSTGRES_HOST": u.hostname, "POSTGRES_PORT": str(u.port or 5432),
@@ -114,3 +129,51 @@ def test_counts_only_suspect_molecules(built):
     assert counts[("METFORMIN", "lactic acidosis")] == (2, 2, 1, 1, 1)
     assert ("METFORMIN", "myalgia") not in counts                # metformine seulement concomitante en R3
     assert counts[("ATORVASTATIN", "myalgia")][0] == 1
+
+
+def test_signals_match_hand_computation(built):
+    import math
+    s = {r[0]: r[1:] for r in q(built, """
+        SELECT reaction_pt, n_cas, prr, ror, ror_ic95_bas, ror_ic95_haut, chi2, est_signal
+        FROM gold.signals WHERE faers_name = 'METFORMIN'""")}
+    # Acidose lactique : a=60, b=1940, c=440, d=97560
+    a, b, c, d = 60, 1940, 440, 97560
+    prr = (a / (a + b)) / (c / (c + d))
+    ror = (a * d) / (b * c)
+    se = math.sqrt(1 / a + 1 / b + 1 / c + 1 / d)
+    n_cas, prr_db, ror_db, low, high, chi2, signal = s["lactic acidosis"]
+    assert n_cas == 60 and float(prr_db) == round(prr, 2) and float(ror_db) == round(ror, 2)
+    assert float(low) == round(math.exp(math.log(ror) - 1.96 * se), 2)
+    assert float(high) == round(math.exp(math.log(ror) + 1.96 * se), 2)
+    assert signal is True and float(chi2) > 4
+    # Nausées : 400/2000 = 20 % contre 19 600/98 000 = 20 % -> PRR = 1, pas de signal
+    assert float(s["nausea"][1]) == 1.0 and s["nausea"][6] is False
+    # Effet rare : seulement 2 cas -> jamais un signal (critère d'Evans : a >= 3)
+    assert s["rare effect"][6] is False
+
+
+def test_strong_signal_requires_5_cases_and_robust_ror(built):
+    rows = dict(q(built, "SELECT reaction_pt, est_signal_fort FROM gold.signals"))
+    assert rows["lactic acidosis"] is True      # 60 cas, IC du ROR entièrement au-dessus de 2
+    assert rows["nausea"] is False and rows["rare effect"] is False
+
+
+def test_signals_view_is_prioritised(built):
+    rows = q(built, "SELECT reaction_pt, statut_rcp, priorite FROM gold.signals_qualifies")
+    assert rows == [("lactic acidosis", "connu", 3)]   # seul signal ; connu dans le RCP -> priorité 3
+
+
+def test_ai_chain_on_real_database(built):
+    """RCP en base -> Qdrant (en mémoire) -> qualification -> vue finale du pharmacologue."""
+    from pharmasignal.ia.index_rcp import build_index
+    from pharmasignal.ia.qualify import qualify_signals
+    from pharmasignal.ia.vectorstore import VectorStore
+    from tests.fake_models import FakeEmbedder
+
+    built.execute("TRUNCATE ia.signal_rcp_check")
+    store, emb = VectorStore.in_memory(), FakeEmbedder()
+    stats = build_index(built, store, emb)
+    assert stats["passages"] == 2 and stats["lignes"] >= 2   # énumérations découpées : plus de candidats
+    assert qualify_signals(built, store, emb) == {"connu": 1}
+    assert q(built, "SELECT reaction_pt, statut_rcp, rubrique_rcp, priorite FROM gold.signals_qualifies") == \
+        [("lactic acidosis", "connu", "4.8", 3)]

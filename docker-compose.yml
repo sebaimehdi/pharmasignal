@@ -53,6 +53,44 @@ services:
     volumes:
       - ollama_data:/root/.ollama
 
+  airflow:
+    # Orchestration : DAGs dans airflow/dags. Interface : http://localhost:8080
+    build: ./airflow
+    container_name: ps-airflow
+    depends_on: [postgres, minio, qdrant, ollama]
+    command: bash -c "python /opt/pharmasignal/scripts/create_airflow_db.py && airflow standalone"
+    environment:
+      # Métadonnées d'Airflow dans une base dédiée du même PostgreSQL
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      # L'image officielle vérifie la base AVANT notre commande, alors que c'est notre
+      # script qui la crée : on désactive cette vérification (le script attend PostgreSQL).
+      CONNECTION_CHECK_MAX_COUNT: "0"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/pharmasignal/airflow/dags
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Paris
+      # Développement local uniquement : pas d'écran de connexion. À désactiver en production.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      # Le pipeline joint les autres conteneurs par leur nom de service
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+      OPENFDA_API_KEY: ${OPENFDA_API_KEY}
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-mistral}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/opt/pharmasignal     # code et DAGs montés : pas besoin de reconstruire l'image
+
 volumes:
   pg_data:
   minio_data:

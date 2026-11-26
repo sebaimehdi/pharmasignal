@@ -40,13 +40,20 @@ def _to_date(yyyymmdd: str | None) -> date | None:
     return date(int(yyyymmdd[:4]), int(yyyymmdd[4:6]), int(yyyymmdd[6:]))
 
 
-def _already_loaded(conn: psycopg.Connection) -> set[str]:
-    return {r[0] for r in conn.execute("SELECT object_key FROM ops.loaded_objects")}
+def _already_loaded(conn: psycopg.Connection) -> dict[str, str | None]:
+    return dict(conn.execute("SELECT object_key, etag FROM ops.loaded_objects").fetchall())
 
 
 def load_faers(conn: psycopg.Connection, lake: Lake) -> dict:
+    """Charge les fichiers FAERS nouveaux OU modifiés (empreinte différente de celle déjà chargée)."""
     done = _already_loaded(conn)
-    keys = [k for k in lake.list_keys(FAERS_PREFIX) if k.endswith(".jsonl.gz") and k not in done]
+    keys, etags = [], {}
+    for k in lake.list_keys(FAERS_PREFIX):
+        if not k.endswith(".jsonl.gz"):
+            continue
+        etags[k] = lake.etag(k)
+        if k not in done or (done[k] is not None and done[k] != etags[k]):
+            keys.append(k)
     total = 0
     for key in keys:
         records = read_jsonl_gz(lake.get_bytes(key))
@@ -83,9 +90,11 @@ def load_faers(conn: psycopg.Connection, lake: Lake) -> dict:
                 WHERE coalesce(EXCLUDED.safetyreportversion, 0)
                       >= coalesce(bronze.faers_raw.safetyreportversion, 0)
             """)
-            conn.execute(
-                "INSERT INTO ops.loaded_objects (object_key, records) VALUES (%s, %s)", (key, len(records))
-            )
+            conn.execute("""
+                INSERT INTO ops.loaded_objects (object_key, records, etag) VALUES (%s, %s, %s)
+                ON CONFLICT (object_key) DO UPDATE SET
+                    records = EXCLUDED.records, etag = EXCLUDED.etag, loaded_at = now()
+            """, (key, len(records), etags[key]))
         total += len(records)
         log.info("FAERS chargé : %s (%d déclarations)", key, len(records))
     return {"objects": len(keys), "records": total}

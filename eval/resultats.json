@@ -1,0 +1,323 @@
+{
+  "modele_embeddings": "bge-m3",
+  "qualification": {
+    "seuils": {
+      "connu": 0.689,
+      "a_verifier": 0.589
+    },
+    "seuil_connu_conseille": 0.689,
+    "rappel_avec_seuil_conseille": 0.864,
+    "rappel_effets_connus": 0.864,
+    "taux_faux_connus": 0.0,
+    "similarite_mediane_positifs": 0.794,
+    "similarite_mediane_negatifs": 0.55,
+    "detail": [
+      {
+        "molecule": "METFORMIN",
+        "effet": "lactic acidosis",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.713,
+        "preuve": "des symptômes de l’acidose lactique"
+      },
+      {
+        "molecule": "METFORMIN",
+        "effet": "nausea",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.749,
+        "preuve": "notamment nausées"
+      },
+      {
+        "molecule": "METFORMIN",
+        "effet": "vitamin b12 deficiency",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.71,
+        "preuve": "Une surveillance régulière peut être nécessaire chez les patients à risque de carence en vitamine B12"
+      },
+      {
+        "molecule": "SEMAGLUTIDE",
+        "effet": "nausea",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.757,
+        "preuve": "car les nausées"
+      },
+      {
+        "molecule": "SEMAGLUTIDE",
+        "effet": "pancreatitis",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.842,
+        "preuve": "Pancréatite"
+      },
+      {
+        "molecule": "SEMAGLUTIDE",
+        "effet": "cholelithiasis",
+        "attendu": "connu",
+        "statut": "a_verifier",
+        "similarite": 0.681,
+        "preuve": "Maladie aiguë de la vésicule biliaire/cholélithiase"
+      },
+      {
+        "molecule": "APIXABAN",
+        "effet": "haemorrhage",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.896,
+        "preuve": "hémorragie"
+      },
+      {
+        "molecule": "APIXABAN",
+        "effet": "epistaxis",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.863,
+        "preuve": "épistaxis"
+      },
+      {
+        "molecule": "RIVAROXABAN",
+        "effet": "haemorrhage",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.896,
+        "preuve": "hémorragie"
+      },
+      {
+        "molecule": "RIVAROXABAN",
+        "effet": "epistaxis",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.921,
+        "preuve": "Épistaxis"
+      },
+      {
+        "molecule": "ATORVASTATIN",
+        "effet": "myalgia",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.757,
+        "preuve": "entraîner des myalgies"
+      },
+      {
+        "molecule": "ATORVASTATIN",
+        "effet": "rhabdomyolysis",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.939,
+        "preuve": "rhabdomyolyse"
+      },
+      {
+        "molecule": "ISOTRETINOIN",
+        "effet": "dry skin",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.77,
+        "preuve": "Sécheresse de la peau"
+      },
+      {
+        "molecule": "ISOTRETINOIN",
+        "effet": "depression",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.88,
+        "preuve": "Dépression"
+      },
+      {
+        "molecule": "MONTELUKAST",
+        "effet": "nightmare",
+        "attendu": "connu",
+        "statut": "a_verifier",
+        "similarite": 0.676,
+        "preuve": "insomnie"
+      },
+      {
+        "molecule": "SERTRALINE",
+        "effet": "nausea",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.827,
+        "preuve": "des nausées"
+      },
+      {
+        "molecule": "SERTRALINE",
+        "effet": "insomnia",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.966,
+        "preuve": "insomnie"
+      },
+      {
+        "molecule": "AMOXICILLIN",
+        "effet": "rash",
+        "attendu": "connu",
+        "statut": "a_verifier",
+        "similarite": 0.595,
+        "preuve": "des diarrhées"
+      },
+      {
+        "molecule": "AMOXICILLIN",
+        "effet": "diarrhoea",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.799,
+        "preuve": "des diarrhées"
+      },
+      {
+        "molecule": "IBUPROFEN",
+        "effet": "dyspepsia",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.968,
+        "preuve": "dyspepsie"
+      },
+      {
+        "molecule": "LEVOTHYROXINE",
+        "effet": "tachycardia",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.786,
+        "preuve": "par ex. tachycardie"
+      },
+      {
+        "molecule": "ACETAMINOPHEN",
+        "effet": "hypersensitivity",
+        "attendu": "connu",
+        "statut": "connu",
+        "similarite": 0.789,
+        "preuve": "Réactions d’hypersensibilité"
+      },
+      {
+        "molecule": "APIXABAN",
+        "effet": "lactic acidosis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.541,
+        "preuve": "alcalines sanguines"
+      },
+      {
+        "molecule": "SEMAGLUTIDE",
+        "effet": "lactic acidosis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.555,
+        "preuve": "déshydratation"
+      },
+      {
+        "molecule": "SERTRALINE",
+        "effet": "lactic acidosis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.545,
+        "preuve": "flatulences"
+      },
+      {
+        "molecule": "ISOTRETINOIN",
+        "effet": "lactic acidosis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.574,
+        "preuve": "Troubles du métabolisme lipidique"
+      },
+      {
+        "molecule": "MONTELUKAST",
+        "effet": "haemorrhage",
+        "attendu": "absent",
+        "statut": "a_verifier",
+        "similarite": 0.684,
+        "preuve": "diarrhée"
+      },
+      {
+        "molecule": "LEVOTHYROXINE",
+        "effet": "pancreatitis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.529,
+        "preuve": "artériosclérose"
+      },
+      {
+        "molecule": "AMOXICILLIN",
+        "effet": "cholelithiasis",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.529,
+        "preuve": "colite hémorragique"
+      },
+      {
+        "molecule": "METFORMIN",
+        "effet": "nightmare",
+        "attendu": "absent",
+        "statut": "non_retrouve",
+        "similarite": 0.577,
+        "preuve": "vomissements sévères"
+      }
+    ]
+  },
+  "recherche": {
+    "hit_at_3": 1.0,
+    "mrr": 0.944,
+    "detail": [
+      {
+        "question": "La metformine peut-elle provoquer une acidose lactique ?",
+        "molecule_detectee": "METFORMIN",
+        "rang": 1
+      },
+      {
+        "question": "Quels sont les risques hémorragiques de l'apixaban ?",
+        "molecule_detectee": "APIXABAN",
+        "rang": 1
+      },
+      {
+        "question": "L'isotrétinoïne est-elle contre-indiquée pendant la grossesse ?",
+        "molecule_detectee": "ISOTRETINOIN",
+        "rang": 1
+      },
+      {
+        "question": "Quels effets neuropsychiatriques sont décrits avec le montélukast ?",
+        "molecule_detectee": "MONTELUKAST",
+        "rang": 3
+      },
+      {
+        "question": "Le sémaglutide expose-t-il à un risque de pancréatite ?",
+        "molecule_detectee": "SEMAGLUTIDE",
+        "rang": 1
+      },
+      {
+        "question": "Quels effets musculaires peut provoquer l'atorvastatine ?",
+        "molecule_detectee": "ATORVASTATIN",
+        "rang": 1
+      },
+      {
+        "question": "Le paracétamol est-il toxique pour le foie en cas de surdosage ?",
+        "molecule_detectee": "ACETAMINOPHEN",
+        "rang": 1
+      },
+      {
+        "question": "Quelles réactions allergiques sont décrites avec l'amoxicilline ?",
+        "molecule_detectee": "AMOXICILLIN",
+        "rang": 1
+      },
+      {
+        "question": "La sertraline peut-elle provoquer un syndrome sérotoninergique ?",
+        "molecule_detectee": "SERTRALINE",
+        "rang": 1
+      },
+      {
+        "question": "Que se passe-t-il en cas de surdosage en lévothyroxine ?",
+        "molecule_detectee": "LEVOTHYROXINE",
+        "rang": 1
+      },
+      {
+        "question": "Quels sont les effets digestifs de l'ibuprofène ?",
+        "molecule_detectee": "IBUPROFEN",
+        "rang": 1
+      },
+      {
+        "question": "Le rivaroxaban augmente-t-il le risque de saignement ?",
+        "molecule_detectee": "RIVAROXABAN",
+        "rang": 1
+      }
+    ]
+  }
+}

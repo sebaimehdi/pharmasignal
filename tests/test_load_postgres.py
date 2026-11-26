@@ -23,7 +23,7 @@ pytestmark = [
 @pytest.fixture
 def conn():
     with connect(DSN) as c:
-        c.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref CASCADE")
+        c.execute("DROP SCHEMA IF EXISTS bronze, silver, gold, ops, ref, ia CASCADE")
         migrate(c)
         yield c
 
@@ -37,7 +37,8 @@ FAERS_KEY = "bronze/openfda/generic_name=METFORMIN/year=2021/month=01/20210101_2
 
 
 def test_migrations_are_rerunnable(conn):
-    assert migrate(conn) == ["001_bronze_tables.sql", "002_molecule_mapping.sql", "003_rcp.sql"]
+    assert migrate(conn) == ["001_bronze_tables.sql", "002_molecule_mapping.sql", "003_rcp.sql",
+                             "004_loaded_objects_etag.sql", "005_signals_ia.sql"]
 
 
 def test_load_faers_dedup_keeps_latest_version_and_is_incremental(conn, tmp_path):
@@ -125,3 +126,15 @@ def test_molecule_mapping_rules(conn, tmp_path):
     ]                                          # cis 3 exclu : non commercialisé
     cov = {r[0]: r[2] for r in conn.execute("SELECT * FROM ops.portfolio_coverage")}
     assert cov == {"IBUPROFEN": 1, "LEVOTHYROXINE": 1, "METFORMIN": 3, "RIVAROXABAN": 1}
+
+
+def test_modified_file_is_reloaded(conn, tmp_path):
+    """Le mois en cours est réécrit chaque jour : le chargeur doit le recharger (empreinte différente)."""
+    lake = LocalLake(tmp_path)
+    lake.put_bytes(FAERS_KEY, to_jsonl_gz([report("A")]))
+    assert load_faers(conn, lake)["objects"] == 1
+    assert load_faers(conn, lake)["objects"] == 0                # inchangé : ignoré
+    lake.put_bytes(FAERS_KEY, to_jsonl_gz([report("A"), report("NEW")]))
+    assert load_faers(conn, lake) == {"objects": 1, "records": 2}  # modifié : rechargé
+    ids = {r[0] for r in conn.execute("SELECT safetyreportid FROM bronze.faers_raw")}
+    assert ids == {"A", "NEW"}
