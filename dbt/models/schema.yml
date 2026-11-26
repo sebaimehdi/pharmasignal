@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: faers_reports
+    description: Une ligne par déclaration FAERS, gravité et patient décodés
+    columns:
+      - name: safetyreportid
+        tests: [unique, not_null]
+      - name: receivedate
+        tests: [not_null]
+      - name: patient_sex
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+      - name: reporter_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['medecin', 'pharmacien', 'autre_professionnel', 'avocat', 'consommateur']
+
+  - name: faers_drugs
+    description: Une ligne par médicament cité dans une déclaration
+    columns:
+      - name: safetyreportid
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "ref('faers_reports')"
+                field: safetyreportid
+      - name: drug_role
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['suspect', 'concomitant', 'interaction']
+    tests:
+      - dbt_utils_unique_combination:
+          arguments:
+            columns: [safetyreportid, drug_seq]
+
+  - name: faers_reactions
+    description: Une ligne par effet indésirable (terme MedDRA) et par déclaration
+    columns:
+      - name: reaction_pt
+        tests: [not_null]
+    tests:
+      - dbt_utils_unique_combination:
+          arguments:
+            columns: [safetyreportid, reaction_pt]
+
+  - name: faers_drug_molecules
+    description: Médicaments déclarés rattachés à une molécule du portefeuille
+    columns:
+      - name: faers_name
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: "source('ref', 'portfolio')"
+                field: faers_name
+
+  - name: molecule_event_cases
+    description: Cas (déclaration, molécule suspectée, effet) — base des signaux
+    tests:
+      - dbt_utils_unique_combination:
+          arguments:
+            columns: [safetyreportid, faers_name, reaction_pt]
+
+  - name: molecule_event_counts
+    description: Nombre de cas par couple (molécule, effet)
+    columns:
+      - name: n_cases
+        tests: [not_null]
+    tests:
+      - dbt_utils_unique_combination:
+          arguments:
+            columns: [faers_name, reaction_pt]
+
+  - name: rcp_adverse_effects
+    description: Rubrique 4.8 de référence par molécule
+    columns:
+      - name: faers_name
+        tests: [unique, not_null]

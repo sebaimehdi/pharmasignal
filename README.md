@@ -30,6 +30,23 @@ python -m pharmasignal.ingestion.rcp --molecule METFORMIN   # test sur une molé
 python -m pharmasignal.ingestion.rcp                         # 5 médicaments par molécule
 ```
 
+## Sprint 2A — transformations dbt (bronze -> silver -> gold)
+
+```bash
+python -m pharmasignal.transform        # dbt build : 7 modèles + 20 tests qualité
+python -m pharmasignal.transform docs   # documentation et lignage sur http://localhost:8081
+```
+
+| Couche | Modèle | Contenu |
+|---|---|---|
+| silver | `faers_reports` | 1 ligne par déclaration : gravité, âge (en années), sexe, déclarant |
+| silver | `faers_drugs` | 1 ligne par médicament cité : rôle (suspect / concomitant / interaction), réintroduction |
+| silver | `faers_reactions` | 1 ligne par effet (terme MedDRA), dédoublonné |
+| silver | `faers_drug_molecules` | médicaments rattachés au portefeuille (mot entier, associations repérées) |
+| gold | `molecule_event_cases` | cas (déclaration, molécule **suspectée**, effet) |
+| gold | `molecule_event_counts` | nombre de cas par couple molécule-effet : entrée des calculs PRR/ROR |
+| gold | `rcp_adverse_effects` | rubrique 4.8 de référence par molécule |
+
 ## Prérequis
 
 - Docker Desktop

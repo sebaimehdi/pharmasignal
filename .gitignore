@@ -7,3 +7,7 @@ __pycache__/
 .coverage
 /data/
 *.egg-info/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+logs/

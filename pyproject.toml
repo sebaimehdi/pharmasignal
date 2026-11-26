@@ -15,6 +15,7 @@ dependencies = [
     "psycopg[binary]>=3.1",
     "beautifulsoup4>=4.12",
     "pypdf>=4.0",
+    "dbt-postgres>=1.9,<1.11",
 ]
 
 [project.optional-dependencies]

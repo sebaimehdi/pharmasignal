@@ -84,3 +84,4 @@ def test_missing_rcp_is_traced_not_fatal(conn, tmp_path):
     assert conn.execute("SELECT has_4_8 FROM bronze.rcp_documents WHERE cis='1'").fetchone()[0] is False
     cov = {r[0]: r[1:] for r in conn.execute("SELECT * FROM ops.rcp_coverage")}
     assert cov["METFORMIN"] == (1, 0, 0, False)
+

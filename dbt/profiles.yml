@@ -1,0 +1,13 @@
+# Connexion lue dans les variables d'environnement (fichier .env), jamais en dur.
+pharmasignal:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5440') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'pharmasignal') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', '') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'pharmasignal') }}"
+      schema: public
+      threads: 4

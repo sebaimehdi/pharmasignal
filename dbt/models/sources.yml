@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Données brutes chargées depuis le data lake MinIO (sprint 1)
+    tables:
+      - name: faers_raw
+        description: Une ligne par déclaration openFDA FAERS, JSON complet dans `payload`
+      - name: bdpm_specialites
+      - name: bdpm_compositions
+      - name: rcp_documents
+  - name: ref
+    tables:
+      - name: portfolio
+        description: Molécules surveillées (config/portfolio.yaml)
+  - name: silver_sql
+    description: Objets créés par les migrations SQL (sprint 1)
+    schema: silver
+    tables:
+      - name: molecule_cis
+      - name: rcp_sections

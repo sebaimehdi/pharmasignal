@@ -81,12 +81,24 @@ def ema_candidates(denomination: str, html: bytes) -> list[str]:
     return list(dict.fromkeys(c for c in cands if c))
 
 
-def _get(session: requests.Session, url: str) -> requests.Response | None:
-    resp = session.get(url, headers=HEADERS, timeout=60)
-    if resp.status_code == 404:
-        return None
-    resp.raise_for_status()
-    return resp
+def _get(session: requests.Session, url: str, max_retries: int = 4) -> requests.Response | None:
+    """GET avec réessais : 429 (trop de requêtes) et 5xx -> attente croissante (5 s, 10 s, 20 s…).
+
+    Si le serveur indique un délai (en-tête Retry-After), on le respecte.
+    """
+    for attempt in range(max_retries + 1):
+        resp = session.get(url, headers=HEADERS, timeout=60)
+        if resp.status_code == 404:
+            return None
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
+            retry_after = getattr(resp, "headers", {}).get("Retry-After", "")
+            wait = int(retry_after) if retry_after.isdigit() else 5 * 2 ** attempt
+            log.warning("HTTP %s sur %s, nouvel essai dans %ss", resp.status_code, url, wait)
+            time.sleep(wait)
+            continue
+        resp.raise_for_status()
+        return resp
+    return None
 
 
 def _save_document(conn: psycopg.Connection, target: dict, source: str, url: str, key: str,
